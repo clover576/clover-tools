@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="文本处理 — Clover Tools" description="在线文本去重、排序、去空行和字数统计工具。">
+<div class="panel"><div class="eyebrow">TEXT TOOL</div><h1>文本处理</h1><p class="muted">按行处理文本：去除空行、重复行、排序，也可快速统计字符数量。</p><label for="source">输入文本</label><textarea id="source" class="field" placeholder="每行输入一条内容"></textarea><div class="actions"><button class="btn" id="trim">去空行</button><button class="btn secondary" id="unique">去重</button><button class="btn secondary" id="sort">排序</button><button class="btn secondary" id="copy">复制结果</button><button class="btn secondary" id="clear">清空</button></div><div id="status" class="muted" role="status">输入内容后选择操作</div><pre id="output" class="result"></pre></div>
+</BaseLayout>
+<script>
+const src=document.querySelector("#source"),out=document.querySelector("#output"),status=document.querySelector("#status");
+function lines(){return src.value.split(/\r?\n/)}
+function show(items,label){out.textContent=items.join("\n");status.textContent=label+" · "+items.length+" 行 · "+out.textContent.length+" 个字符"}
+document.querySelector("#trim").onclick=()=>show(lines().filter(x=>x.trim()),"已去除空行");
+document.querySelector("#unique").onclick=()=>show([...new Set(lines())],"已去除重复行");
+document.querySelector("#sort").onclick=()=>show(lines().sort((a,b)=>a.localeCompare(b,"zh-CN")),"已按字母/拼音排序");
+document.querySelector("#copy").onclick=async()=>{if(out.textContent){await navigator.clipboard.writeText(out.textContent);status.textContent="已复制到剪贴板"}};
+document.querySelector("#clear").onclick=()=>{src.value="";out.textContent="";status.textContent="已清空"};
+</script>
