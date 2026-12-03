@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="JSON 格式化 — Clover Tools" description="在线 JSON 格式化、压缩与校验工具。">
+<div class="panel"><div class="eyebrow">DEVELOPER TOOL</div><h1>JSON 格式化</h1><p class="muted">在浏览器本地格式化、压缩并校验 JSON。</p><label for="source">JSON 内容</label><textarea id="source" class="field" spellcheck="false" placeholder='{"hello":"Clover Tools","active":true}'></textarea><div class="actions"><button class="btn" id="pretty">格式化</button><button class="btn secondary" id="minify">压缩</button><button class="btn secondary" id="copy">复制结果</button><button class="btn secondary" id="clear">清空</button></div><div id="status" class="muted" role="status">等待输入 JSON</div><pre id="output" class="result"></pre></div>
+</BaseLayout>
+<script>
+const source=document.querySelector("#source"),output=document.querySelector("#output"),status=document.querySelector("#status");
+function run(compact=false){try{const data=JSON.parse(source.value);output.textContent=JSON.stringify(data,null,compact?0:2);status.textContent="✓ JSON 格式有效";status.style.color="#247447"}catch(e){output.textContent="";status.textContent="格式错误："+e.message;status.style.color="#b44"}}
+document.querySelector("#pretty").onclick=()=>run(false);document.querySelector("#minify").onclick=()=>run(true);document.querySelector("#clear").onclick=()=>{source.value="";output.textContent="";status.textContent="已清空"};document.querySelector("#copy").onclick=async()=>{if(output.textContent){await navigator.clipboard.writeText(output.textContent);status.textContent="已复制到剪贴板"}};
+</script>
