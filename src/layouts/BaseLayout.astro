@@ -1,0 +1,22 @@
+---
+const { title = "Clover Tools", description = "简洁、免费、注重隐私的在线工具箱。" } = Astro.props;
+const nav = [{label:"首页",href:"/"},{label:"JSON",href:"/tools/json-formatter/"},{label:"Base64",href:"/tools/base64/"},{label:"图片压缩",href:"/tools/image-compressor/"},{label:"时间戳",href:"/tools/timestamp/"},{label:"UUID",href:"/tools/uuid/"}];
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} /><meta name="theme-color" content="#f5f7f4" />
+  <title>{title}</title><link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/"><span class="brand-mark">C</span><span>Clover <b>Tools</b></span></a><nav>{nav.map(n=><a href={n.href}>{n.label}</a>)}</nav></header>
+  <main><slot /></main>
+  <footer>© {new Date().getFullYear()} Clover Tools · 简单、实用、尊重隐私</footer>
+</body>
+</html>
+<style is:global>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+:root{font-family:"DM Sans","Noto Sans SC",system-ui,sans-serif;color:#17231d;background:#f5f7f4;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0;min-height:100vh}.site-header{height:auto;min-height:72px;padding:16px max(24px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid #e3e9e3;background:#ffffffd9;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:10px;color:#17231d;text-decoration:none;font-size:19px;font-weight:700;white-space:nowrap}.brand b{color:#668b70}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#17392b;color:#b9f0ca}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:#66736a;text-decoration:none;font-size:13px}nav a:hover{color:#1e6945}main{max-width:1120px;margin:0 auto;padding:54px 24px 80px}footer{text-align:center;color:#89958c;font-size:12px;padding:28px;border-top:1px solid #e3e9e3}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#59856a;font-weight:700}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.1;letter-spacing:-.05em;margin:16px 0}.hero p{color:#6d7b71;line-height:1.8;max-width:620px}.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}.tool-card{display:block;padding:22px;border:1px solid #e2e9e2;border-radius:18px;background:#fff;color:inherit;text-decoration:none;transition:.2s}.tool-card:hover{transform:translateY(-3px);border-color:#a8cbb1;box-shadow:0 12px 30px #203d2810}.tool-card .emoji{font-size:24px}.tool-card h3{margin:14px 0 6px;font-size:17px}.tool-card p{margin:0;color:#78857c;font-size:13px;line-height:1.7}.panel{background:white;border:1px solid #e1e9e1;border-radius:20px;padding:24px;margin-top:24px}.panel h1{margin:0 0 8px;font-size:32px}.muted{color:#77847b;line-height:1.7}.field{width:100%;min-height:190px;padding:15px;border:1px solid #dce5dc;border-radius:12px;font:14px/1.7 ui-monospace,monospace;resize:vertical;background:#fbfdfb;color:#203127}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.btn{border:0;border-radius:10px;padding:10px 16px;background:#1e6945;color:#fff;font-weight:600;cursor:pointer}.btn.secondary{background:#edf3ed;color:#315b40}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7f3;padding:14px;border-radius:10px;min-height:44px}.input{padding:11px 13px;border:1px solid #dce5dc;border-radius:10px;font:inherit;max-width:100%}label{display:block;font-size:13px;font-weight:600;margin:14px 0 7px}
+@media(max-width:760px){.site-header{align-items:flex-start;flex-direction:column;padding:14px 18px;gap:12px}nav{gap:14px}main{padding:36px 18px 60px}.tool-grid{grid-template-columns:1fr 1fr;gap:12px}.tool-card{padding:17px}.hero h1{font-size:42px}}@media(max-width:420px){.tool-grid{grid-template-columns:1fr}}
+</style>
