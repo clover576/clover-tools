@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="时间戳转换 — Clover Tools" description="Unix 时间戳与本地日期时间互相转换。">
+<div class="panel"><div class="eyebrow">TIME TOOL</div><h1>时间戳转换</h1><p class="muted">支持秒级、毫秒级 Unix 时间戳以及本地日期时间转换。</p><label for="stamp">Unix 时间戳</label><input class="input" id="stamp" placeholder="例如 1796342400" style="width:100%"/><div class="actions"><button class="btn" id="toDate">转为日期</button><button class="btn secondary" id="now">填入当前时间</button></div><div id="dateResult" class="result"></div><label for="date">日期时间</label><input class="input" id="date" type="datetime-local"/><div class="actions"><button class="btn" id="toStamp">转为时间戳</button></div><div id="stampResult" class="result"></div></div>
+</BaseLayout>
+<script>
+const stamp=document.querySelector("#stamp"),date=document.querySelector("#date");
+document.querySelector("#toDate").onclick=()=>{const n=Number(stamp.value);if(!Number.isFinite(n)||!stamp.value.trim()){document.querySelector("#dateResult").textContent="请输入有效时间戳";return}const d=new Date(Math.abs(n)<1e12?n*1000:n);document.querySelector("#dateResult").textContent=Number.isNaN(d.getTime())?"时间戳无效":d.toLocaleString()+"（本地时间）"};
+document.querySelector("#now").onclick=()=>{const d=new Date();stamp.value=Math.floor(d.getTime()/1000);date.value=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};
+document.querySelector("#toStamp").onclick=()=>{const d=new Date(date.value);document.querySelector("#stampResult").textContent=date.value?"秒："+Math.floor(d.getTime()/1000)+"\n毫秒："+d.getTime():"请选择日期时间"};
+</script>
