@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="URL 编解码 — Clover Tools" description="在线 URL 编码与解码工具，支持中文和网址参数。">
+<div class="panel"><div class="eyebrow">DEVELOPER TOOL</div><h1>URL 编解码</h1><p class="muted">对 URL 或参数进行百分号编码与解码，转换在浏览器本地完成。</p><label for="source">输入内容</label><textarea id="source" class="field" placeholder="输入网址或需要转换的文本"></textarea><div class="actions"><button class="btn" id="encode">编码</button><button class="btn secondary" id="decode">解码</button><button class="btn secondary" id="copy">复制结果</button><button class="btn secondary" id="clear">清空</button></div><div id="status" class="muted" role="status"></div><pre id="output" class="result"></pre></div>
+</BaseLayout>
+<script>
+const src=document.querySelector("#source"),out=document.querySelector("#output"),status=document.querySelector("#status");
+document.querySelector("#encode").onclick=()=>{try{out.textContent=encodeURIComponent(src.value);status.textContent="编码完成"}catch(e){status.textContent="编码失败："+e.message}};
+document.querySelector("#decode").onclick=()=>{try{out.textContent=decodeURIComponent(src.value.trim());status.textContent="解码完成"}catch(e){out.textContent="";status.textContent="解码失败，请检查输入内容"}};
+document.querySelector("#copy").onclick=async()=>{if(out.textContent){await navigator.clipboard.writeText(out.textContent);status.textContent="已复制到剪贴板"}};
+document.querySelector("#clear").onclick=()=>{src.value="";out.textContent="";status.textContent="已清空"};
+</script>
