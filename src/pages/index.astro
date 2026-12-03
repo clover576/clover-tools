@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const tools = [
+{icon:"{ }",title:"JSON 格式化",desc:"格式化、压缩并校验 JSON 数据",href:"/tools/json-formatter/"},
+{icon:"⇄",title:"Base64 编解码",desc:"文本与 Base64 之间快速转换",href:"/tools/base64/"},
+{icon:"▧",title:"图片压缩",desc:"本地压缩图片并转换为 WebP",href:"/tools/image-compressor/"},
+{icon:"◷",title:"时间戳转换",desc:"Unix 时间戳与日期互转",href:"/tools/timestamp/"},
+{icon:"✳",title:"UUID 生成",desc:"快速生成随机 UUID",href:"/tools/uuid/"},
+];
+---
+<BaseLayout title="Clover Tools — 简洁实用的在线工具箱" description="免费在线工具箱，提供 JSON、Base64、图片压缩、时间戳和 UUID 工具。">
+<section class="hero"><div class="eyebrow">A LITTLE TOOLBOX FOR EVERYDAY WORK</div><h1>让琐碎的操作，<br/><span style="color:#659574">简单一点。</span></h1><p>Clover Tools 收集日常开发与生活中常用的小工具。无需注册，打开即用；支持本地处理的内容尽量留在你的设备上。</p></section>
+<section><div style="display:flex;align-items:end;justify-content:space-between;gap:16px;margin-top:54px"><div><div class="eyebrow">TOOLBOX</div><h2 style="margin:8px 0 0;font-size:25px">常用工具</h2></div><span class="muted" style="font-size:13px">持续整理 · 持续更新</span></div>
+<div class="tool-grid">{tools.map(t=><a class="tool-card" href={t.href}><div class="emoji">{t.icon}</div><h3>{t.title}</h3><p>{t.desc}</p></a>)}</div></section>
+<section class="panel"><h2 style="margin:0 0 8px">隐私优先</h2><p class="muted" style="margin:0">图片压缩、文本编码等工具在浏览器本地完成，不需要把文件上传到服务器。请勿在任何在线工具中输入密码、密钥等敏感信息。</p></section>
+</BaseLayout>
