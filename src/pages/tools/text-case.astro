@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="大小写转换 — Clover Tools" description="快速转换英文大小写、首字母大写和清理多余空格。">
+<div class="panel">
+  <div class="eyebrow">CLOVER TOOLS</div><h1>大小写转换</h1><p class="muted">快速转换英文大小写、首字母大写和清理多余空格。</p>
+  
+<textarea class="field" id="src" placeholder="输入或粘贴文本"></textarea><div class="actions"><button class="btn" data-mode="upper">全部大写</button><button class="btn secondary" data-mode="lower">全部小写</button><button class="btn secondary" data-mode="title">首字母大写</button><button class="btn secondary" data-mode="trim">清理空格</button></div><textarea class="field" id="out" placeholder="转换结果"></textarea><button class="btn secondary" id="copy">复制结果</button>
+</div>
+</BaseLayout>
+<script>
+const src=document.querySelector("#src"),out=document.querySelector("#out");document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{let s=src.value;switch(b.dataset.mode){case"upper":s=s.toUpperCase();break;case"lower":s=s.toLowerCase();break;case"title":s=s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());break;case"trim":s=s.split("\n").map(x=>x.trim().replace(/\s+/g," ")).join("\n")}out.value=s});document.querySelector("#copy").onclick=()=>navigator.clipboard?.writeText(out.value);
+</script>
