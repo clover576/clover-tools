@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="JWT 解析器 — Clover Tools" description="在本地解码 JWT，查看 Header、Payload 和过期时间，不验证签名。">
+<div class="panel"><div class="eyebrow">JWT DECODER</div><h1>JWT 解析器</h1><p class="muted">粘贴 JWT，解析 Header 和 Payload。仅用于查看内容，不会验证签名或确认令牌可信。</p>
+<label for="token">JWT Token</label><textarea id="token" class="field" placeholder="粘贴 eyJ... 格式的 JWT"></textarea>
+<div class="actions"><button class="btn" id="decode">解析 JWT</button><button class="btn secondary" id="clear">清空</button></div><div id="status" class="muted" role="status">令牌只在当前浏览器中解析</div>
+<h2>Header</h2><pre id="header" class="result">等待解析</pre><h2>Payload</h2><pre id="payload" class="result">等待解析</pre><h2>时间信息</h2><div id="claims" class="result">—</div>
+<div class="warning">安全提示：JWT 解码不等于验证。不要仅凭解析结果信任令牌，也不要把真实访问令牌粘贴到不可信网站。</div></div>
+</BaseLayout>
+<script>
+const token=document.querySelector("#token"),status=document.querySelector("#status"),header=document.querySelector("#header"),payload=document.querySelector("#payload"),claims=document.querySelector("#claims");
+function decodePart(part){const normalized=part.replace(/-/g,"+").replace(/_/g,"/");const binary=atob(normalized.padEnd(Math.ceil(normalized.length/4)*4,"="));const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}
+function parse(){try{const parts=token.value.trim().split(".");if(parts.length!==3)throw new Error("JWT 应包含 Header、Payload、Signature 三段");const h=decodePart(parts[0]),p=decodePart(parts[1]);header.textContent=JSON.stringify(h,null,2);payload.textContent=JSON.stringify(p,null,2);const rows=[];for(const key of ["iat","nbf","exp"]){if(typeof p[key]==="number")rows.push(key+"： "+new Date(p[key]*1000).toLocaleString()+"（"+p[key]+"）")}if(typeof p.exp==="number")rows.push("状态： "+(p.exp*1000<Date.now()?"已过期":"尚未过期"));claims.textContent=rows.join("\n")||"未发现标准时间字段";status.textContent="解析成功（未验证签名）"}catch(e){header.textContent=payload.textContent="无法解析";claims.textContent="—";status.textContent="解析失败："+e.message}}
+document.querySelector("#decode").onclick=parse;document.querySelector("#clear").onclick=()=>{token.value="";header.textContent=payload.textContent="等待解析";claims.textContent="—";status.textContent="已清空"};
+</script>
+<style>.panel h2{font-size:14px;color:#365941;margin:20px 0 8px}.panel pre{max-height:300px;overflow:auto}.warning{margin-top:18px;padding:13px 15px;border:1px solid #f0dfbd;border-radius:12px;background:#fff9ed;color:#86602a;font-size:12px;line-height:1.8}</style>
