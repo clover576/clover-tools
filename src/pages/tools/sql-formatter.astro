@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="SQL 格式化 — Clover Tools" description="格式化 SQL 语句，支持常见 SQL 方言，在浏览器本地处理。">
+<div class="panel"><div class="eyebrow">SQL FORMATTER</div><h1>SQL 格式化</h1><p class="muted">整理 SQL 缩进与换行，支持常见数据库语法。内容在浏览器本地格式化。</p>
+<label for="dialect">SQL 方言</label><select id="dialect" class="input"><option value="sql">Standard SQL</option><option value="mysql" selected>MySQL</option><option value="postgresql">PostgreSQL</option><option value="sqlite">SQLite</option><option value="transactsql">SQL Server</option><option value="plsql">PL/SQL</option><option value="mariadb">MariaDB</option></select>
+<label for="source">SQL 语句</label><textarea id="source" class="field">SELECT id,name,email FROM users WHERE status = 1 AND created_at >= '2026-01-01' ORDER BY created_at DESC;</textarea>
+<div class="actions"><button class="btn" id="format">格式化 SQL</button><button class="btn secondary" id="minify">压缩 SQL</button><button class="btn secondary" id="copy">复制结果</button></div>
+<label for="output">处理结果</label><textarea id="output" class="field" readonly placeholder="格式化结果会显示在这里"></textarea><div id="status" class="muted" role="status"></div></div>
+</BaseLayout>
+<script>
+import { format } from "sql-formatter";
+const source=document.querySelector("#source"),output=document.querySelector("#output"),dialect=document.querySelector("#dialect"),status=document.querySelector("#status");
+function run(mode){try{output.value=format(source.value,{language:dialect.value,tabWidth:2,keywordCase:"upper",linesBetweenQueries:2});if(mode==="minify")output.value=output.value.replace(/\n/g," ").replace(/\s+/g," ").trim();status.textContent=mode==="minify"?"SQL 已压缩":"SQL 格式化完成"}catch(e){status.textContent="处理失败："+e.message}}
+document.querySelector("#format").onclick=()=>run("format");document.querySelector("#minify").onclick=()=>run("minify");
+document.querySelector("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(output.value);status.textContent="结果已复制"}catch{status.textContent="复制失败，请手动复制"}};
+</script>
