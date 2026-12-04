@@ -2,8 +2,56 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 <BaseLayout title="UUID 生成器 — Clover Tools" description="使用浏览器安全随机数生成 UUID v4。">
-<div class="panel"><div class="eyebrow">GENERATOR</div><h1>UUID 生成器</h1><p class="muted">通过浏览器 crypto API 生成 UUID v4。</p><label for="count">生成数量</label><input class="input" id="count" type="number" min="1" max="100" value="5"/><div class="actions"><button class="btn" id="generate">生成 UUID</button><button class="btn secondary" id="copy">复制全部</button></div><pre id="output" class="result"></pre><div id="status" class="muted" role="status"></div></div>
+<div class="panel"><div class="eyebrow">GENERATOR</div><h1>UUID 生成器</h1><p class="muted">通过浏览器安全随机数生成 UUID v4，兼容更多手机浏览器。</p><label for="count">生成数量</label><input class="input" id="count" type="number" min="1" max="100" value="5"/><div class="actions"><button class="btn" id="generate" type="button">生成 UUID</button><button class="btn secondary" id="copy" type="button">复制全部</button></div><pre id="output" class="result"></pre><div id="status" class="muted" role="status" aria-live="polite"></div></div>
 </BaseLayout>
 <script>
-const output=document.querySelector("#output"),count=document.querySelector("#count");document.querySelector("#generate").onclick=()=>{const n=Math.max(1,Math.min(100,Number(count.value)||1));output.textContent=Array.from({length:n},()=>crypto.randomUUID()).join("\n");document.querySelector("#status").textContent="已生成 "+n+" 个 UUID"};document.querySelector("#copy").onclick=async()=>{if(output.textContent){await navigator.clipboard.writeText(output.textContent);document.querySelector("#status").textContent="已复制"}};document.querySelector("#generate").click();
+function createUUID() {
+  if (typeof crypto === "undefined" || typeof crypto.getRandomValues !== "function") {
+    throw new Error("当前浏览器不支持安全随机数，请使用 HTTPS 页面或更新浏览器。");
+  }
+  if (typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, "0"));
+  return [
+    hex.slice(0, 4).join(""),
+    hex.slice(4, 6).join(""),
+    hex.slice(6, 8).join(""),
+    hex.slice(8, 10).join(""),
+    hex.slice(10, 16).join("")
+  ].join("-");
+}
+
+const output = document.querySelector("#output");
+const count = document.querySelector("#count");
+const status = document.querySelector("#status");
+
+document.querySelector("#generate").addEventListener("click", () => {
+  try {
+    const n = Math.max(1, Math.min(100, Math.floor(Number(count.value) || 1)));
+    output.textContent = Array.from({ length: n }, createUUID).join("\n");
+    status.textContent = "已生成 " + n + " 个 UUID";
+  } catch (error) {
+    status.textContent = error instanceof Error ? error.message : "生成失败，请更新浏览器后重试。";
+  }
+});
+
+document.querySelector("#copy").addEventListener("click", async () => {
+  if (!output.textContent) {
+    status.textContent = "请先生成 UUID";
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(output.textContent);
+    status.textContent = "已复制";
+  } catch {
+    status.textContent = "复制失败，请长按结果手动复制";
+  }
+});
+
+document.querySelector("#generate").click();
 </script>
