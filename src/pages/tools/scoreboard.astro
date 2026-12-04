@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="记分板 — Clover Tools" description="适合桌游、运动和聚会，随时为双方加减分数。">
+<div class="panel">
+  <div class="eyebrow">CLOVER TOOLS</div><h1>记分板</h1><p class="muted">适合桌游、运动和聚会，随时为双方加减分数。</p>
+  
+<div class="tool-grid" style="grid-template-columns:1fr 1fr"><section><label>队伍 A</label><input class="input" id="nameA" value="队伍 A"><div id="scoreA" style="font-size:56px;text-align:center;padding:20px">0</div><div class="actions"><button class="btn" id="plusA">+1</button><button class="btn secondary" id="minusA">-1</button></div></section><section><label>队伍 B</label><input class="input" id="nameB" value="队伍 B"><div id="scoreB" style="font-size:56px;text-align:center;padding:20px">0</div><div class="actions"><button class="btn" id="plusB">+1</button><button class="btn secondary" id="minusB">-1</button></div></section></div><button class="btn secondary" id="reset">重置比分</button>
+</div>
+</BaseLayout>
+<script>
+let a=0,b=0;const show=()=>{document.querySelector("#scoreA").textContent=a;document.querySelector("#scoreB").textContent=b};["plusA","minusA","plusB","minusB"].forEach(id=>document.querySelector("#"+id).onclick=()=>{if(id.endsWith("A"))a+=id.startsWith("plus")?1:-1;else b+=id.startsWith("plus")?1:-1;show()});document.querySelector("#reset").onclick=()=>{a=0;b=0;show()};
+</script>
