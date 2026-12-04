@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="做个决定吧 — Clover Tools" description="把选项逐行输入，让工具帮你随机选一个。">
+<div class="panel">
+  <div class="eyebrow">CLOVER TOOLS</div><h1>做个决定吧</h1><p class="muted">把选项逐行输入，让工具帮你随机选一个。</p>
+  
+<label>候选选项（每行一个）</label><textarea class="field" id="items" placeholder="例如：\n吃火锅\n吃面\n吃烧烤"></textarea><div class="actions"><button class="btn" id="go">帮我决定</button></div><div id="out" class="result" style="font-size:24px;text-align:center;padding:28px"></div>
+</div>
+</BaseLayout>
+<script>
+document.querySelector("#go").onclick=()=>{const a=document.querySelector("#items").value.split("\n").map(x=>x.trim()).filter(Boolean),o=document.querySelector("#out");if(!a.length){o.textContent="请至少输入两个选项";return}const n=new Uint32Array(1);crypto.getRandomValues(n);o.textContent=a[n[0]%a.length]};
+</script>
