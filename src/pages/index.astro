@@ -47,6 +47,22 @@ const total=groups.reduce((sum,g)=>sum+g.tools.length,0);
     </details>)}
   </div>
 </section>
+
+<section class="seo-content" aria-labelledby="seo-heading">
+  <div class="eyebrow">ABOUT CLOVER TOOLS</div>
+  <h2 id="seo-heading">免费在线工具箱，覆盖工作与日常需求</h2>
+  <p>Clover Tools 是一个简洁实用的免费在线工具集合，提供开发人员、内容创作者和日常用户常用的浏览器工具。无需安装软件或注册账号，打开页面即可使用。工具持续整理与更新，帮助你更快完成格式转换、数据检查、文件处理和日常计算。</p>
+  <div class="seo-columns">
+    <div><h3>开发与编码工具</h3><p>提供 JSON 格式化、Base64 编解码、URL 编解码、JWT 解析、SQL 格式化、正则表达式测试、Cron 表达式生成、二维码生成和 UUID 生成等工具，适合开发调试与日常数据处理。</p></div>
+    <div><h3>文本、图片与文档处理</h3><p>使用文本差异对比、Markdown 编辑器、文本整理、图片压缩、图片裁剪以及 PDF 合并与页面提取工具，减少在多个软件之间切换的时间。</p></div>
+    <div><h3>计算、安全与效率</h3><p>还提供时间戳转换、日期计算、单位换算、BMI 计算、颜色格式转换、随机数、密码生成和文件哈希计算等常用功能。</p></div>
+  </div>
+  <h2>常见问题</h2>
+  <details><summary>Clover Tools 的在线工具免费吗？</summary><p>目前网站提供的工具可直接免费使用，无需注册账号。个别浏览器功能可能受设备或浏览器版本限制。</p></details>
+  <details><summary>使用工具时，文件和文本会上传到服务器吗？</summary><p>多数工具在浏览器本地完成处理，例如文本转换、颜色转换、密码生成、图片处理和 PDF 操作。具体工具页面会说明处理方式；请勿在任何网站中输入不应公开的敏感信息。</p></details>
+  <details><summary>手机和平板可以使用吗？</summary><p>网站采用响应式布局，支持手机、平板和电脑浏览器。文件选择、下载和剪贴板等功能的实际体验可能因系统及浏览器而异。</p></details>
+</section>
+
 <section class="privacy-banner"><div class="privacy-icon">♧</div><div><h2>你的内容，尽量只留在你的设备</h2><p>文本转换、密码生成、图片压缩等工具尽量在浏览器本地完成，无需上传内容。请勿在任何在线工具中输入密码、密钥等敏感信息。</p></div><span class="privacy-tag">PRIVACY FIRST</span></section>
 
 <script>
@@ -65,4 +81,5 @@ search.addEventListener("input",filterTools);clear.addEventListener("click",()=>
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:24px;padding:28px 0 24px}.hero-visual{min-height:270px;max-width:500px;width:100%;margin:0 auto}.visual-main{padding:30px 0}.visual-number{font-size:68px}.quick-stats{margin-bottom:42px}.category-list{grid-template-columns:1fr}.category[open]{grid-column:auto}.category .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.hero{padding-top:18px}.hero-badge{margin-bottom:17px}.hero h1{font-size:39px}.hero p{font-size:13px}.hero-visual{min-height:250px}.visual-main{padding:26px 0}.chip-one{right:-7px}.chip-two{left:-7px}.quick-stats{grid-template-columns:repeat(2,1fr);gap:14px 0;padding:16px 8px;margin:8px 0 38px}.quick-stats div:nth-child(2){border-right:0}.quick-stats div:nth-child(3),.quick-stats div:nth-child(4){padding-top:12px;border-top:1px solid #edf1ed}.section-heading{align-items:flex-start}.section-heading h2{font-size:23px}.section-heading p{max-width:240px;line-height:1.7}.total-pill{font-size:10px;padding:8px 10px}.category summary{padding:14px;gap:10px}.category-symbol{width:36px;height:36px;flex-basis:36px}.category-title{font-size:14px}.category-desc{font-size:10px}.category-meta{gap:6px;font-size:10px}.category .tool-grid{padding:0 12px 12px;gap:9px}.category .tool-card{padding:12px;min-height:120px}.category .tool-card h3{font-size:12px}.category .tool-card p{font-size:10px}.privacy-banner{align-items:flex-start;padding:17px;gap:12px}.privacy-tag{display:none}}
 @media(max-width:380px){.category .tool-grid{grid-template-columns:1fr}.hero h1{font-size:35px}}
+.seo-content{margin:54px 0 0;padding:30px;border:1px solid #e1e9e1;border-radius:20px;background:#fff}.seo-content>h2{margin:10px 0 12px;font-size:23px;letter-spacing:-.035em;color:#203127}.seo-content>p,.seo-columns p,.seo-content details p{color:#718076;font-size:13px;line-height:1.9}.seo-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 28px}.seo-columns>div{padding:16px;border-radius:14px;background:#f6faf6}.seo-columns h3{margin:0;font-size:14px;color:#315d40}.seo-content details{border-top:1px solid #e8eee8;padding:13px 2px}.seo-content details summary{cursor:pointer;font-size:13px;font-weight:700;color:#354b3b}.seo-content details p{margin:8px 0 0}.seo-content>h2:nth-of-type(2){margin-top:28px}@media(max-width:700px){.seo-content{padding:20px 17px;margin-top:38px}.seo-columns{grid-template-columns:1fr;gap:10px}.seo-content>h2{font-size:20px}}
 </style>
