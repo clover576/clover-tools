@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="日期计算器 — Clover Tools" description="计算两个日期相隔多少天，或推算指定天数后的日期。">
+<div class="panel">
+  <div class="eyebrow">CLOVER TOOLS</div><h1>日期计算器</h1><p class="muted">计算两个日期相隔多少天，或推算指定天数后的日期。</p>
+  
+<label>开始日期</label><input class="input" id="a" type="date"><label>结束日期</label><input class="input" id="b" type="date"><div class="actions"><button class="btn" id="diff">计算间隔</button></div><div class="result" id="out"></div><hr style="border:0;border-top:1px solid #e2e9e2;margin:24px 0"><label>基准日期</label><input class="input" id="base" type="date"><label>增加/减少天数</label><input class="input" id="days" type="number" value="30"><button class="btn" id="add">推算日期</button><div class="result" id="out2"></div>
+</div>
+</BaseLayout>
+<script>
+const $=s=>document.querySelector(s),today=new Date(),fmt=d=>d.toISOString().slice(0,10);$("#a").value=fmt(today);$("#b").value=fmt(today);$("#base").value=fmt(today);$("#diff").onclick=()=>{const a=new Date($("#a").value+"T00:00:00"),b=new Date($("#b").value+"T00:00:00");if(isNaN(a)||isNaN(b))return $("#out").textContent="请选择两个日期";$("#out").textContent="相隔 "+Math.round(Math.abs(b-a)/86400000)+" 天"};$("#add").onclick=()=>{const d=new Date($("#base").value+"T00:00:00"),n=Number($("#days").value);if(isNaN(d)||!Number.isInteger(n))return $("#out2").textContent="请输入有效日期和整数天数";d.setDate(d.getDate()+n);$("#out2").textContent=d.toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"})};
+</script>
