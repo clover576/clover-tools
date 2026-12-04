@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="计时器 — Clover Tools" description="设置倒计时，支持开始、暂停和重置。">
+<div class="panel">
+  <div class="eyebrow">CLOVER TOOLS</div><h1>计时器</h1><p class="muted">设置倒计时，支持开始、暂停和重置。</p>
+  
+<label>倒计时（分钟）</label><input class="input" id="mins" type="number" min="1" max="1440" value="5"><div id="display" style="font-size:64px;text-align:center;font-weight:700;padding:24px;font-variant-numeric:tabular-nums">05:00</div><div class="actions"><button class="btn" id="start">开始</button><button class="btn secondary" id="pause">暂停</button><button class="btn secondary" id="reset">重置</button></div><div id="status" class="muted" role="status"></div>
+</div>
+</BaseLayout>
+<script>
+let left=300,timer=null;const $=s=>document.querySelector(s),show=()=>$("#display").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");$("#mins").oninput=()=>{if(!timer){left=Math.max(1,Number($("#mins").value)||1)*60;show()}};$("#start").onclick=()=>{if(timer)return;timer=setInterval(()=>{left--;show();if(left<=0){clearInterval(timer);timer=null;$("#status").textContent="时间到！"}},1000);$("#status").textContent="计时中"};$("#pause").onclick=()=>{clearInterval(timer);timer=null;$("#status").textContent="已暂停"};$("#reset").onclick=()=>{clearInterval(timer);timer=null;left=Math.max(1,Number($("#mins").value)||1)*60;show();$("#status").textContent="已重置"};show();
+</script>
