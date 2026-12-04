@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="摩斯电码 — Clover Tools" description="支持英文字母和数字的摩斯电码互转。">
+<div class="panel">
+  <div class="eyebrow">CLOVER TOOLS</div><h1>摩斯电码</h1><p class="muted">支持英文字母和数字的摩斯电码互转。</p>
+  
+<label>输入内容</label><textarea class="field" id="src" placeholder="输入英文、数字或摩斯电码"></textarea><div class="actions"><button class="btn" id="encode">文字转电码</button><button class="btn secondary" id="decode">电码转文字</button></div><textarea class="field" id="out" placeholder="转换结果"></textarea>
+</div>
+</BaseLayout>
+<script>
+const code={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..",0:"-----",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----."};const rev=Object.fromEntries(Object.entries(code).map(([k,v])=>[v,k]));const src=document.querySelector("#src"),out=document.querySelector("#out");document.querySelector("#encode").onclick=()=>{out.value=src.value.toUpperCase().split("").map(c=>c===" "||c==="\n"?"/":code[c]||"?").join(" ")};document.querySelector("#decode").onclick=()=>{out.value=src.value.trim().split(/\s*\/\s*/).map(part=>part.trim().split(/\s+/).map(x=>rev[x]||"?").join("")).join(" ")};
+</script>
