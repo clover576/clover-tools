@@ -2,9 +2,19 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 <BaseLayout title="Markdown 编辑器 — Clover Tools" description="Markdown 在线编辑器，实时预览并导出 Markdown 文件。">
-<div class="panel"><div class="eyebrow">MARKDOWN EDITOR</div><h1>Markdown 编辑器</h1><p class="muted">左侧编辑，右侧实时预览。支持标题、列表、引用、代码块、链接和粗体。</p>
-<div class="md-toolbar"><button class="btn secondary" data-insert="**粗体**">粗体</button><button class="btn secondary" data-insert="*斜体*">斜体</button><button class="btn secondary" data-insert="\`代码\`">代码</button><button class="btn secondary" data-insert="## 标题">标题</button><button class="btn secondary" data-insert="- 列表项">列表</button></div>
-<div class="md-layout"><div><label for="markdown">Markdown 源码</label><textarea id="markdown" class="field"># 欢迎使用 Markdown 编辑器
+<div class="panel">
+  <div class="eyebrow">MARKDOWN EDITOR</div>
+  <h1>Markdown 编辑器</h1>
+  <p class="muted">左侧编辑，右侧实时预览。支持标题、列表、引用、链接、粗体和斜体。</p>
+  <div class="md-toolbar">
+    <button class="btn secondary" data-insert="**粗体**">粗体</button>
+    <button class="btn secondary" data-insert="*斜体*">斜体</button>
+    <button class="btn secondary" data-insert="## 标题">标题</button>
+    <button class="btn secondary" data-insert="- 列表项">列表</button>
+    <button class="btn secondary" data-insert="> 引用">引用</button>
+  </div>
+  <div class="md-layout">
+    <div><label for="markdown">Markdown 源码</label><textarea id="markdown" class="field"># 欢迎使用 Markdown 编辑器
 
 这是一款**本地运行**的编辑工具。
 
@@ -13,16 +23,69 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 - 支持常见 Markdown 语法
 - 导出 .md 文件
 
-> 你的内容只在当前浏览器中处理。</textarea></div><div><label>实时预览</label><article id="preview" class="md-preview"></article></div></div>
-<div class="actions"><button class="btn" id="download">下载 Markdown</button><button class="btn secondary" id="copy">复制源码</button><button class="btn secondary" id="clear">清空</button></div><div id="status" class="muted" role="status"></div></div>
+> 你的内容只在当前浏览器中处理。</textarea></div>
+    <div><label>实时预览</label><article id="preview" class="md-preview"></article></div>
+  </div>
+  <div class="actions"><button class="btn" id="download">下载 Markdown</button><button class="btn secondary" id="copy">复制源码</button><button class="btn secondary" id="clear">清空</button></div>
+  <div id="status" class="muted" role="status"></div>
+</div>
 </BaseLayout>
 <script>
-const source=document.querySelector("#markdown"),preview=document.querySelector("#preview"),status=document.querySelector("#status");
-const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function render(){const lines=source.value.split(/\r?\n/);let html=[],inCode=false,code=[];for(const line of lines){if(line.trim().startsWith("\x60\x60\x60")){if(inCode){html.push("<pre><code>"+esc(code.join("\n"))+"</code></pre>");code=[];inCode=false}else inCode=true;continue}if(inCode){code.push(line);continue}let s=esc(line);s=s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/\x60(.+?)\x60/g,"<code>$1</code>").replace(/\[(.+?)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');if(/^### /.test(line))html.push("<h3>"+s.slice(4)+"</h3>");else if(/^## /.test(line))html.push("<h2>"+s.slice(3)+"</h2>");else if(/^# /.test(line))html.push("<h1>"+s.slice(2)+"</h1>");else if(/^> /.test(line))html.push("<blockquote>"+s.slice(2)+"</blockquote>");else if(/^- /.test(line))html.push("<div class='md-li'>• "+s.slice(2)+"</div>");else if(!line.trim())html.push("<div class='md-gap'></div>");else html.push("<p>"+s+"</p>")}if(inCode)html.push("<pre><code>"+esc(code.join("\n"))+"</code></pre>");preview.innerHTML=html.join("")}
-source.addEventListener("input",render);document.querySelectorAll("[data-insert]").forEach(btn=>btn.onclick=()=>{const a=source.selectionStart,b=source.selectionEnd;source.setRangeText(btn.dataset.insert,a,b,"end");source.focus();render()});
-document.querySelector("#download").onclick=()=>{const blob=new Blob([source.value],{type:"text/markdown;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="document.md";a.click();URL.revokeObjectURL(url);status.textContent="Markdown 文件已导出"};
-document.querySelector("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(source.value);status.textContent="源码已复制"}catch{status.textContent="复制失败，请手动复制"}};
-document.querySelector("#clear").onclick=()=>{source.value="";render();status.textContent="已清空"};render();
+const source = document.querySelector("#markdown");
+const preview = document.querySelector("#preview");
+const status = document.querySelector("#status");
+const escapeHtml = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+function render() {
+  const lines = source.value.split(String.fromCharCode(10));
+  const html = lines.map((line) => {
+    let safe = escapeHtml(line);
+    safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    safe = safe.replace(/\*(.+?)\*/g, "<em>$1</em>");
+    safe = safe.replace(/\[(.+?)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    if (line.startsWith("### ")) return "<h3>" + safe.slice(4) + "</h3>";
+    if (line.startsWith("## ")) return "<h2>" + safe.slice(3) + "</h2>";
+    if (line.startsWith("# ")) return "<h1>" + safe.slice(2) + "</h1>";
+    if (line.startsWith("> ")) return "<blockquote>" + safe.slice(2) + "</blockquote>";
+    if (line.startsWith("- ")) return "<div class='md-li'>• " + safe.slice(2) + "</div>";
+    if (!line.trim()) return "<div class='md-gap'></div>";
+    return "<p>" + safe + "</p>";
+  });
+  preview.innerHTML = html.join("");
+}
+source.addEventListener("input", render);
+document.querySelectorAll("[data-insert]").forEach((button) => {
+  button.addEventListener("click", () => {
+    source.setRangeText(button.dataset.insert, source.selectionStart, source.selectionEnd, "end");
+    source.focus();
+    render();
+  });
+});
+document.querySelector("#download").addEventListener("click", () => {
+  const blob = new Blob([source.value], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "document.md";
+  link.click();
+  URL.revokeObjectURL(url);
+  status.textContent = "Markdown 文件已导出";
+});
+document.querySelector("#copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(source.value); status.textContent = "源码已复制"; }
+  catch { status.textContent = "复制失败，请手动复制"; }
+});
+document.querySelector("#clear").addEventListener("click", () => {
+  source.value = "";
+  render();
+  status.textContent = "已清空";
+});
+render();
 </script>
-<style>.md-toolbar{display:flex;gap:7px;flex-wrap:wrap}.md-toolbar .btn{min-height:34px;padding:7px 11px}.md-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.md-layout .field{min-height:380px}.md-preview{min-height:380px;max-height:620px;overflow:auto;padding:15px;border:1px solid #e2e9e2;border-radius:12px;background:#fbfdfb;color:#34483a;font-size:13px;line-height:1.8;overflow-wrap:anywhere}.md-preview h1,.md-preview h2,.md-preview h3{color:#203d2b;line-height:1.3}.md-preview h1{font-size:25px}.md-preview h2{font-size:20px}.md-preview h3{font-size:16px}.md-preview pre{padding:12px;background:#edf3ed;border-radius:8px;overflow:auto}.md-preview code{font-family:ui-monospace,monospace;background:#edf3ed;padding:2px 4px;border-radius:4px}.md-preview blockquote{margin:10px 0;padding:4px 12px;border-left:3px solid #83b493;color:#718076}.md-preview a{color:#236b48}.md-gap{height:8px}@media(max-width:700px){.md-layout{grid-template-columns:1fr}.md-layout .field,.md-preview{min-height:240px}}</style>
+<style>
+.md-toolbar{display:flex;gap:7px;flex-wrap:wrap}.md-toolbar .btn{min-height:34px;padding:7px 11px}
+.md-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.md-layout .field{min-height:380px}
+.md-preview{min-height:380px;max-height:620px;overflow:auto;padding:15px;border:1px solid #e2e9e2;border-radius:12px;background:#fbfdfb;color:#34483a;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.md-preview h1,.md-preview h2,.md-preview h3{color:#203d2b;line-height:1.3}.md-preview h1{font-size:25px}.md-preview h2{font-size:20px}.md-preview h3{font-size:16px}
+.md-preview blockquote{margin:10px 0;padding:4px 12px;border-left:3px solid #83b493;color:#718076}.md-preview a{color:#236b48}.md-gap{height:8px}
+@media(max-width:700px){.md-layout{grid-template-columns:1fr}.md-layout .field,.md-preview{min-height:240px}}
+</style>
