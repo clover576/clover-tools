@@ -39,15 +39,64 @@ const { title = "Clover Tools", description = "简洁、免费、注重隐私的
   <main><slot /></main>
   <footer>© {new Date().getFullYear()} Clover Tools · 简单、实用、尊重隐私</footer>
   <script>
-    const dropdowns = document.querySelectorAll(".nav-dropdown");
-    dropdowns.forEach((item) => item.addEventListener("toggle", () => {
-      if (item.open) dropdowns.forEach((other) => { if (other !== item) other.open = false; });
-    }));
-    document.addEventListener("click", (event) => {
-      if (!event.target.closest(".site-nav")) dropdowns.forEach((item) => { item.open = false; });
+    const dropdowns = [...document.querySelectorAll(".nav-dropdown")];
+    const desktopHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const pinned = new WeakSet();
+
+    const closeOthers = (current) => {
+      dropdowns.forEach((item) => {
+        if (item !== current) {
+          item.open = false;
+          pinned.delete(item);
+        }
+      });
+    };
+
+    dropdowns.forEach((item) => {
+      const summary = item.querySelector("summary");
+
+      if (desktopHover.matches) {
+        item.addEventListener("pointerenter", () => {
+          closeOthers(item);
+          if (!pinned.has(item)) item.open = true;
+        });
+
+        item.addEventListener("pointerleave", () => {
+          if (!pinned.has(item)) item.open = false;
+        });
+      }
+
+      summary.addEventListener("click", (event) => {
+        event.preventDefault();
+        const wasOpen = item.open;
+        closeOthers(item);
+
+        if (wasOpen && pinned.has(item)) {
+          item.open = false;
+          pinned.delete(item);
+        } else {
+          item.open = true;
+          pinned.add(item);
+        }
+      });
     });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".site-nav")) {
+        dropdowns.forEach((item) => {
+          item.open = false;
+          pinned.delete(item);
+        });
+      }
+    });
+
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") dropdowns.forEach((item) => { item.open = false; });
+      if (event.key === "Escape") {
+        dropdowns.forEach((item) => {
+          item.open = false;
+          pinned.delete(item);
+        });
+      }
     });
   </script>
 </body>
