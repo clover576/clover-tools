@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="二维码生成器 — Clover Tools" description="本地生成二维码，支持文字、网址和 PNG 下载。">
+<div class="panel"><div class="eyebrow">QR GENERATOR</div><h1>二维码生成器</h1><p class="muted">输入网址或文字生成二维码，所有处理均在浏览器本地完成。</p>
+<label for="qr-text">二维码内容</label><textarea id="qr-text" class="field" rows="4" placeholder="输入网址或文字">https://clovertools.ivy1314.top</textarea>
+<div class="actions"><label class="inline-field">尺寸 <select id="qr-size" class="input"><option>180</option><option selected>256</option><option>360</option><option>512</option></select></label><label class="inline-field">前景色 <input id="qr-dark" type="color" value="#173e2b"/></label><label class="inline-field">背景色 <input id="qr-light" type="color" value="#ffffff"/></label></div>
+<div class="qr-stage"><canvas id="qr-canvas" width="256" height="256"></canvas></div><div class="actions"><button class="btn" id="download">下载 PNG</button><button class="btn secondary" id="copy-text">复制内容</button></div><div id="status" class="muted" role="status"></div></div>
+</BaseLayout>
+<script>
+import QRCode from "qrcode";
+const text=document.querySelector("#qr-text"),canvas=document.querySelector("#qr-canvas"),size=document.querySelector("#qr-size"),dark=document.querySelector("#qr-dark"),light=document.querySelector("#qr-light"),status=document.querySelector("#status");
+async function render(){try{if(!text.value.trim()){canvas.getContext("2d").clearRect(0,0,canvas.width,canvas.height);status.textContent="请输入二维码内容";return}const n=Number(size.value);canvas.width=n;canvas.height=n;await QRCode.toCanvas(canvas,text.value.trim(),{width:n,margin:2,color:{dark:dark.value,light:light.value},errorCorrectionLevel:"M"});status.textContent="二维码已生成"}catch(e){status.textContent="生成失败："+e.message}}
+[text,size,dark,light].forEach(el=>el.addEventListener("input",render));
+document.querySelector("#download").onclick=()=>{const a=document.createElement("a");a.download="clover-qr.png";a.href=canvas.toDataURL("image/png");a.click()};
+document.querySelector("#copy-text").onclick=async()=>{try{await navigator.clipboard.writeText(text.value);status.textContent="内容已复制"}catch{status.textContent="复制失败，请手动复制"}};
+render();
+</script>
+<style>.inline-field{display:flex!important;align-items:center;gap:8px;margin:0!important}.inline-field .input{width:auto}.inline-field input[type=color]{width:42px;height:38px;border:0;background:transparent}.qr-stage{display:grid;place-items:center;margin:20px auto;padding:20px;background:#f4f8f4;border:1px solid #e6ede6;border-radius:16px}.qr-stage canvas{max-width:100%;height:auto!important;background:#fff}</style>
