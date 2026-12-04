@@ -1,37 +1,27 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 const groups = [
-  { name: "开发与编码", en: "DEVELOPMENT", desc: "开发调试、编码转换与数据处理", tools: [
-    {icon:"{ }",title:"JSON 格式化",desc:"格式化、压缩并校验 JSON 数据",href:"/tools/json-formatter/"},
-    {icon:"⇄",title:"Base64 编解码",desc:"文本与 Base64 之间快速转换",href:"/tools/base64/"},
-    {icon:"↗",title:"URL 编解码",desc:"处理网址参数与特殊字符",href:"/tools/url-encoder/"},
-    {icon:"◷",title:"时间戳转换",desc:"Unix 时间戳与日期互转",href:"/tools/timestamp/"},
-    {icon:"✳",title:"UUID 生成",desc:"快速生成随机 UUID",href:"/tools/uuid/"},
-  ]},
-  { name: "文本与效率", en: "TEXT & PRODUCTIVITY", desc: "日常文本整理与效率提升", tools: [
-    {icon:"≡",title:"文本处理",desc:"去重、排序、去空行与统计字数",href:"/tools/text-tools/"},
-  ]},
-  { name: "图片处理", en: "IMAGE TOOLS", desc: "在浏览器本地处理图片", tools: [
-    {icon:"▧",title:"图片压缩",desc:"本地压缩图片并转换为 WebP",href:"/tools/image-compressor/"},
-  ]},
-  { name: "安全与隐私", en: "SECURITY & PRIVACY", desc: "生成随机凭据，尽量在本地完成", tools: [
-    {icon:"⌑",title:"密码生成器",desc:"生成高强度随机密码",href:"/tools/password-generator/"},
-  ]},
+{name:"开发与编码",en:"DEVELOPMENT",desc:"开发调试、编码转换与数据处理",tools:[
+{icon:"{ }",title:"JSON 格式化",desc:"格式化、压缩并校验 JSON 数据",href:"/tools/json-formatter/"},{icon:"⇄",title:"Base64 编解码",desc:"文本与 Base64 之间快速转换",href:"/tools/base64/"},{icon:"↗",title:"URL 编解码",desc:"处理网址参数与特殊字符",href:"/tools/url-encoder/"},{icon:"◷",title:"时间戳转换",desc:"Unix 时间戳与日期互转",href:"/tools/timestamp/"},{icon:"✳",title:"UUID 生成",desc:"快速生成随机 UUID",href:"/tools/uuid/"},{icon:"01",title:"进制转换",desc:"二、八、十、十六进制互转",href:"/tools/number-base/"},{icon:"·−",title:"摩斯电码",desc:"英文数字与摩斯电码互转",href:"/tools/morse/"}]},
+{name:"文本与效率",en:"TEXT & PRODUCTIVITY",desc:"日常文本整理与效率提升",tools:[
+{icon:"≡",title:"文本处理",desc:"去重、排序、去空行与统计字数",href:"/tools/text-tools/"},{icon:"Aa",title:"大小写转换",desc:"英文大小写与空格格式整理",href:"/tools/text-case/"}]},
+{name:"图片处理",en:"IMAGE TOOLS",desc:"在浏览器本地处理图片",tools:[{icon:"▧",title:"图片压缩",desc:"本地压缩图片并转换为 WebP",href:"/tools/image-compressor/"}]},
+{name:"日期与时间",en:"DATE & TIME",desc:"日期计算、时钟与专注计时",tools:[
+{icon:"◷",title:"日期计算器",desc:"计算日期间隔或推算未来日期",href:"/tools/date-calculator/"},{icon:"◴",title:"全屏时钟",desc:"简洁大字时钟与全屏显示",href:"/tools/clock/"},{icon:"◉",title:"倒计时器",desc:"设置倒计时，支持暂停和重置",href:"/tools/timer/"},{icon:"🍅",title:"番茄工作法",desc:"专注与休息时间管理",href:"/tools/pomodoro/"}]},
+{name:"计算与转换",en:"CALCULATORS",desc:"常用数值计算和单位换算",tools:[
+{icon:"⚖",title:"BMI 计算器",desc:"根据身高体重计算 BMI 指数",href:"/tools/bmi/"},{icon:"⇄",title:"单位换算",desc:"长度、重量和温度换算",href:"/tools/unit-converter/"},{icon:"⚄",title:"随机数生成",desc:"按指定范围生成随机整数",href:"/tools/random-number/"}]},
+{name:"生活娱乐",en:"LIFE & FUN",desc:"日常选择、游戏和聚会小工具",tools:[
+{icon:"？",title:"做个决定吧",desc:"从多个候选项中随机选择",href:"/tools/decision/"},{icon:"＋",title:"记分板",desc:"双人或双队伍实时记分",href:"/tools/scoreboard/"}]},
+{name:"安全与隐私",en:"SECURITY & PRIVACY",desc:"生成随机凭据，尽量在本地完成",tools:[{icon:"⌑",title:"密码生成器",desc:"生成高强度随机密码",href:"/tools/password-generator/"}]}
 ];
-const total = groups.reduce((sum, group) => sum + group.tools.length, 0);
+const total=groups.reduce((sum,g)=>sum+g.tools.length,0);
 ---
-<BaseLayout title="Clover Tools — 简洁实用的在线工具箱" description="免费在线工具箱，提供开发编码、文本效率、图片处理和安全隐私工具。">
+<BaseLayout title="Clover Tools — 简洁实用的在线工具箱" description="免费在线工具箱，提供开发编码、文本效率、图片处理、日期时间、计算转换和生活工具。">
 <section class="hero"><div class="eyebrow">A LITTLE TOOLBOX FOR EVERYDAY WORK</div><h1>让琐碎的操作，<br/><span style="color:#659574">简单一点。</span></h1><p>Clover Tools 收集日常开发与生活中常用的小工具。无需注册，打开即用；支持本地处理的内容尽量留在你的设备上。</p></section>
-<section class="toolbox">
-  <div class="section-heading"><div><div class="eyebrow">TOOLBOX</div><h2>工具分类</h2></div><span class="muted">{total} 个工具 · 持续更新</span></div>
-  <div class="category-list">
-    {groups.map((group, index) => <details class="category" open={index === 0}>
-      <summary><span class="category-name"><span class="category-title">{group.name}</span><span class="category-desc">{group.desc}</span></span><span class="category-meta">{group.tools.length} 个工具 <span class="chevron">⌄</span></span></summary>
-      <div class="tool-grid">{group.tools.map(t=><a class="tool-card" href={t.href}><div class="emoji">{t.icon}</div><h3>{t.title}</h3><p>{t.desc}</p></a>)}</div>
-    </details>)}
-  </div>
-</section>
-<section class="panel"><h2 style="margin:0 0 8px">隐私优先</h2><p class="muted" style="margin:0">图片压缩、文本编码、密码生成等工具均在浏览器本地完成，不需要把内容上传到服务器。请勿在任何在线工具中输入密码、密钥等敏感信息。</p></section>
+<section class="toolbox"><div class="section-heading"><div><div class="eyebrow">TOOLBOX</div><h2>工具分类</h2></div><span class="muted">{total} 个工具 · 持续更新</span></div><div class="category-list">
+{groups.map((group,index)=><details class="category" open={index===0}><summary><span class="category-name"><span class="category-title">{group.name}</span><span class="category-desc">{group.desc}</span></span><span class="category-meta">{group.tools.length} 个工具 <span class="chevron">⌄</span></span></summary><div class="tool-grid">{group.tools.map(t=><a class="tool-card" href={t.href}><div class="emoji">{t.icon}</div><h3>{t.title}</h3><p>{t.desc}</p></a>)}</div></details>)}
+</div></section>
+<section class="panel"><h2 style="margin:0 0 8px">隐私优先</h2><p class="muted" style="margin:0">文本转换、密码生成、图片压缩等工具尽量在浏览器本地完成，不需要把内容上传到服务器。请勿在任何在线工具中输入密码、密钥等敏感信息。</p></section>
 </BaseLayout>
 <style>
 .section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:54px 0 20px}.section-heading h2{margin:8px 0 0;font-size:25px}.category-list{display:grid;gap:14px}.category{border:1px solid #e1e9e1;border-radius:18px;background:#fff;overflow:hidden}.category summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;cursor:pointer}.category summary::-webkit-details-marker{display:none}.category summary:hover{background:#f8fbf8}.category-name{display:flex;flex-direction:column;gap:4px}.category-title{font-size:18px;font-weight:700;color:#203127}.category-desc{font-size:12px;color:#87938a}.category-meta{display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:12px;color:#66816d}.chevron{font-size:20px;transition:transform .2s}.category[open] .chevron{transform:rotate(180deg)}.category .tool-grid{padding:0 18px 18px;margin-top:0}.category .tool-card{background:#fbfdfb}
