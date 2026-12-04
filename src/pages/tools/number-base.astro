@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="进制转换 — Clover Tools" description="在二进制、八进制、十进制和十六进制之间转换整数。">
+<div class="panel">
+  <div class="eyebrow">CLOVER TOOLS</div><h1>进制转换</h1><p class="muted">在二进制、八进制、十进制和十六进制之间转换整数。</p>
+  
+<label>输入数值</label><input class="input" id="value" placeholder="例如 255" value="255"><label>当前进制</label><select class="input" id="base"><option value="10">十进制</option><option value="2">二进制</option><option value="8">八进制</option><option value="16">十六进制</option></select><div class="actions"><button class="btn" id="go">转换</button></div><div class="result" id="out"></div>
+</div>
+</BaseLayout>
+<script>
+document.querySelector("#go").onclick=()=>{const s=document.querySelector("#value").value.trim(),b=Number(document.querySelector("#base").value),n=parseInt(s,b),o=document.querySelector("#out");if(!s||!Number.isSafeInteger(n)){o.textContent="请输入该进制下的有效安全整数";return}o.textContent="二进制："+n.toString(2)+"\n八进制："+n.toString(8)+"\n十进制："+n.toString(10)+"\n十六进制："+n.toString(16).toUpperCase()};
+</script>
