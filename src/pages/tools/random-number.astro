@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="随机数生成器 — Clover Tools" description="生成指定范围内的安全随机整数。">
+<div class="panel">
+  <div class="eyebrow">CLOVER TOOLS</div><h1>随机数生成器</h1><p class="muted">生成指定范围内的安全随机整数。</p>
+  
+<label>最小值</label><input class="input" id="min" type="number" value="1"><label>最大值</label><input class="input" id="max" type="number" value="100"><label>生成数量</label><input class="input" id="count" type="number" min="1" max="100" value="1"><div class="actions"><button class="btn" id="go">生成随机数</button><button class="btn secondary" id="copy">复制结果</button></div><pre class="result" id="out"></pre>
+</div>
+</BaseLayout>
+<script>
+const out=document.querySelector("#out");document.querySelector("#go").onclick=()=>{const min=Number(document.querySelector("#min").value),max=Number(document.querySelector("#max").value),n=Math.floor(Number(document.querySelector("#count").value));if(!Number.isSafeInteger(min)||!Number.isSafeInteger(max)||max<min||!Number.isInteger(n)||n<1||n>100){out.textContent="请输入有效范围，数量为 1–100";return}const range=max-min+1;if(!Number.isSafeInteger(range)||range>4294967296){out.textContent="范围过大，请缩小区间";return}const a=new Uint32Array(n);crypto.getRandomValues(a);out.textContent=Array.from(a,x=>min+(x%range)).join("\n")};document.querySelector("#copy").onclick=()=>{if(out.textContent)navigator.clipboard?.writeText(out.textContent)};
+</script>
