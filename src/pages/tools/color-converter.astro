@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="颜色转换器 — Clover Tools" description="HEX、RGB、HSL 颜色格式互转，支持颜色预览与复制。">
+<div class="panel"><div class="eyebrow">COLOR CONVERTER</div><h1>颜色转换器</h1><p class="muted">输入 HEX、RGB 或 HSL 颜色值，实时查看不同格式并复制。</p>
+<div class="color-preview" id="preview"></div>
+<label for="hex">HEX</label><div class="actions"><input id="hex" class="input" value="#236B48" spellcheck="false"/><button class="btn secondary copy" data-target="hex">复制</button></div>
+<label>RGB</label><div class="color-fields"><input id="red" class="input" type="number" min="0" max="255" value="35"/><input id="green" class="input" type="number" min="0" max="255" value="107"/><input id="blue" class="input" type="number" min="0" max="255" value="72"/></div><div class="actions"><button class="btn secondary copy" data-target="rgb-output">复制 RGB</button><code id="rgb-output">rgb(35, 107, 72)</code></div>
+<label>HSL</label><div class="color-fields"><input id="hue" class="input" type="number" min="0" max="360" value="150"/><input id="sat" class="input" type="number" min="0" max="100" value="51"/><input id="light" class="input" type="number" min="0" max="100" value="28"/></div><div class="actions"><button class="btn secondary copy" data-target="hsl-output">复制 HSL</button><code id="hsl-output">hsl(150, 51%, 28%)</code></div><div id="status" class="muted" role="status">修改任意一组数值即可同步转换</div></div>
+</BaseLayout>
+<script>
+const $=id=>document.getElementById(id),hex=$("hex"),preview=$("preview"),rgbOut=$("rgb-output"),hslOut=$("hsl-output");let updating=false;
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,Math.round(Number(n)||0)));
+function fromRgb(r,g,b){const R=r/255,G=g/255,B=b/255,max=Math.max(R,G,B),min=Math.min(R,G,B),d=max-min;let h=0,s=0,l=(max+min)/2;if(d){s=d/(1-Math.abs(2*l-1));if(max===R)h=60*(((G-B)/d)%6);else if(max===G)h=60*((B-R)/d+2);else h=60*((R-G)/d+4)}return [Math.round((h+360)%360),Math.round(s*100),Math.round(l*100)]}
+function fromHsl(h,s,l){h=((h%360)+360)%360;s=Math.max(0,Math.min(100,s))/100;l=Math.max(0,Math.min(100,l))/100;const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;let v=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return v.map(n=>Math.round((n+m)*255))}
+function sync(r,g,b){updating=true;r=clamp(r,0,255);g=clamp(g,0,255);b=clamp(b,0,255);const hsl=fromRgb(r,g,b),hx="#"+[r,g,b].map(n=>n.toString(16).padStart(2,"0")).join("").toUpperCase();hex.value=hx;$("red").value=r;$("green").value=g;$("blue").value=b;[$("hue").value,$("sat").value,$("light").value]=hsl;rgbOut.textContent="rgb("+r+", "+g+", "+b+")";hslOut.textContent="hsl("+hsl[0]+", "+hsl[1]+"%, "+hsl[2]+"%)";preview.style.background=hx;updating=false}
+function fromHex(){let v=hex.value.trim().replace(/^#/,"");if(/^[0-9a-f]{3}$/i.test(v))v=v.split("").map(c=>c+c).join("");if(!/^[0-9a-f]{6}$/i.test(v))return $("status").textContent="请输入有效的 3 位或 6 位 HEX 颜色";sync(parseInt(v.slice(0,2),16),parseInt(v.slice(2,4),16),parseInt(v.slice(4,6),16));$("status").textContent="颜色已转换"}
+hex.addEventListener("input",()=>{if(!updating)fromHex()});
+["red","green","blue"].forEach(id=>$(id).addEventListener("input",()=>{if(!updating)sync($("red").value,$("green").value,$("blue").value)}));
+["hue","sat","light"].forEach(id=>$(id).addEventListener("input",()=>{if(!updating)sync(...fromHsl($("hue").value,$("sat").value,$("light").value))}));
+document.querySelectorAll(".copy").forEach(btn=>btn.onclick=async()=>{const el=$(btn.dataset.target),value=("value" in el)?el.value:el.textContent;try{await navigator.clipboard.writeText(value);$("status").textContent="已复制 "+value}catch{$("status").textContent="复制失败，请手动复制"}});
+sync(35,107,72);
+</script>
+<style>.color-preview{height:130px;border-radius:16px;border:1px solid #dce6dc;background:#236b48;margin:16px 0 22px;box-shadow:inset 0 0 0 1px #ffffff30}.color-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.actions code{padding:9px 12px;background:#f3f7f3;border-radius:9px;color:#31553b;font-size:13px;overflow-wrap:anywhere}</style>
