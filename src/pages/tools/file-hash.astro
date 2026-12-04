@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="文件哈希计算 — Clover Tools" description="使用浏览器 Web Crypto 计算文件 SHA-1、SHA-256、SHA-384 和 SHA-512 哈希。">
+<div class="panel"><div class="eyebrow">FILE HASH</div><h1>文件哈希计算</h1><p class="muted">选择文件，在本地计算 SHA-1、SHA-256、SHA-384 或 SHA-512 摘要。文件不会上传。</p>
+<label for="file">选择文件</label><input class="input" id="file" type="file"/>
+<label for="algorithm">哈希算法</label><select id="algorithm" class="input"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option><option>SHA-1</option></select>
+<div class="actions"><button class="btn" id="calculate" disabled>计算哈希</button></div><div id="file-info" class="result">尚未选择文件</div>
+<label for="digest">哈希结果</label><textarea id="digest" class="field" readonly rows="3" placeholder="哈希值会显示在这里"></textarea>
+<div class="actions"><button class="btn secondary" id="copy" disabled>复制哈希</button></div><div id="status" class="muted" role="status"></div>
+<p class="muted">Web Crypto 需要安全上下文（HTTPS 或 localhost）。SHA-1 已不适合安全敏感用途，建议优先使用 SHA-256 或更高版本。</p></div>
+</BaseLayout>
+<script>
+const file=document.querySelector("#file"),algorithm=document.querySelector("#algorithm"),calculate=document.querySelector("#calculate"),digest=document.querySelector("#digest"),info=document.querySelector("#file-info"),status=document.querySelector("#status"),copy=document.querySelector("#copy");let current=null;
+file.addEventListener("change",()=>{current=file.files?.[0]||null;calculate.disabled=!current;copy.disabled=true;digest.value="";info.textContent=current?"文件："+current.name+"\n大小："+current.size.toLocaleString()+" 字节\n类型："+(current.type||"未知"):"尚未选择文件";status.textContent=""});
+calculate.addEventListener("click",async()=>{if(!current)return;if(!crypto?.subtle){status.textContent="当前环境不支持 Web Crypto，请使用 HTTPS 页面";return}try{calculate.disabled=true;status.textContent="正在计算…";const buffer=await current.arrayBuffer(),hash=await crypto.subtle.digest(algorithm.value,buffer);digest.value=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");copy.disabled=false;status.textContent=algorithm.value+" 计算完成"}catch(e){status.textContent="计算失败："+e.message}finally{calculate.disabled=!current}});
+copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(digest.value);status.textContent="哈希值已复制"}catch{status.textContent="复制失败，请手动复制"}});
+</script>
