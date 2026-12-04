@@ -9,22 +9,51 @@ const { title = "Clover Tools", description = "简洁、免费、注重隐私的
   <title>{title}</title><link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="/"><span class="brand-mark">C</span><span>Clover <b>Tools</b></span></a><nav aria-label="工具分类导航">
-      <a href="/">首页</a>
-      <a href="/#category-development">开发与编码</a>
-      <a href="/#category-text-productivity">文本与效率</a>
-      <a href="/#category-image-tools">图片处理</a>
-      <a href="/#category-date-time">日期与时间</a>
-      <a href="/#category-calculators">计算与转换</a>
-      <a href="/#category-life-fun">生活娱乐</a>
-      <a href="/#category-security-privacy">安全与隐私</a>
-    </nav></header>
+  <header class="site-header">
+    <a class="brand" href="/"><span class="brand-mark">C</span><span>Clover <b>Tools</b></span></a>
+    <nav class="site-nav" aria-label="工具分类导航">
+      <a class="home-link" href="/">首页</a>
+      <details class="nav-dropdown"><summary>开发与编码 <span>⌄</span></summary><div class="nav-menu">
+        <a href="/tools/json-formatter/">JSON 格式化</a><a href="/tools/base64/">Base64 编解码</a><a href="/tools/url-encoder/">URL 编解码</a><a href="/tools/timestamp/">时间戳转换</a><a href="/tools/uuid/">UUID 生成</a><a href="/tools/number-base/">进制转换</a><a href="/tools/morse/">摩斯电码</a>
+      </div></details>
+      <details class="nav-dropdown"><summary>文本与效率 <span>⌄</span></summary><div class="nav-menu">
+        <a href="/tools/text-tools/">文本处理</a><a href="/tools/text-case/">大小写转换</a>
+      </div></details>
+      <details class="nav-dropdown"><summary>图片处理 <span>⌄</span></summary><div class="nav-menu">
+        <a href="/tools/image-compressor/">图片压缩</a>
+      </div></details>
+      <details class="nav-dropdown"><summary>日期与时间 <span>⌄</span></summary><div class="nav-menu">
+        <a href="/tools/date-calculator/">日期计算器</a><a href="/tools/clock/">全屏时钟</a><a href="/tools/timer/">倒计时器</a><a href="/tools/pomodoro/">番茄工作法</a>
+      </div></details>
+      <details class="nav-dropdown"><summary>计算与转换 <span>⌄</span></summary><div class="nav-menu">
+        <a href="/tools/bmi/">BMI 计算器</a><a href="/tools/unit-converter/">单位换算</a><a href="/tools/random-number/">随机数生成</a>
+      </div></details>
+      <details class="nav-dropdown"><summary>生活娱乐 <span>⌄</span></summary><div class="nav-menu">
+        <a href="/tools/decision/">做个决定吧</a><a href="/tools/scoreboard/">记分板</a>
+      </div></details>
+      <details class="nav-dropdown"><summary>安全与隐私 <span>⌄</span></summary><div class="nav-menu">
+        <a href="/tools/password-generator/">密码生成器</a>
+      </div></details>
+    </nav>
+  </header>
   <main><slot /></main>
   <footer>© {new Date().getFullYear()} Clover Tools · 简单、实用、尊重隐私</footer>
+  <script>
+    const dropdowns = document.querySelectorAll(".nav-dropdown");
+    dropdowns.forEach((item) => item.addEventListener("toggle", () => {
+      if (item.open) dropdowns.forEach((other) => { if (other !== item) other.open = false; });
+    }));
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".site-nav")) dropdowns.forEach((item) => { item.open = false; });
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") dropdowns.forEach((item) => { item.open = false; });
+    });
+  </script>
 </body>
 </html>
 <style is:global>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
-:root{font-family:"DM Sans","Noto Sans SC",system-ui,sans-serif;color:#17231d;background:#f5f7f4;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0;min-height:100vh}.site-header{height:auto;min-height:72px;padding:16px max(24px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid #e3e9e3;background:#ffffffd9;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:10px;color:#17231d;text-decoration:none;font-size:19px;font-weight:700;white-space:nowrap}.brand b{color:#668b70}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#17392b;color:#b9f0ca}nav{display:flex;align-items:center;justify-content:flex-end;gap:18px;flex-wrap:wrap}nav a{color:#66736a;text-decoration:none;font-size:13px;white-space:nowrap}nav a:hover{color:#1e6945}.category{scroll-margin-top:100px}main{max-width:1120px;margin:0 auto;padding:54px 24px 80px}footer{text-align:center;color:#89958c;font-size:12px;padding:28px;border-top:1px solid #e3e9e3}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#59856a;font-weight:700}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.1;letter-spacing:-.05em;margin:16px 0}.hero p{color:#6d7b71;line-height:1.8;max-width:620px}.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}.tool-card{display:block;padding:22px;border:1px solid #e2e9e2;border-radius:18px;background:#fff;color:inherit;text-decoration:none;transition:.2s}.tool-card:hover{transform:translateY(-3px);border-color:#a8cbb1;box-shadow:0 12px 30px #203d2810}.tool-card .emoji{font-size:24px}.tool-card h3{margin:14px 0 6px;font-size:17px}.tool-card p{margin:0;color:#78857c;font-size:13px;line-height:1.7}.panel{background:white;border:1px solid #e1e9e1;border-radius:20px;padding:24px;margin-top:24px}.panel h1{margin:0 0 8px;font-size:32px}.muted{color:#77847b;line-height:1.7}.field{width:100%;min-height:190px;padding:15px;border:1px solid #dce5dc;border-radius:12px;font:14px/1.7 ui-monospace,monospace;resize:vertical;background:#fbfdfb;color:#203127}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.btn{border:0;border-radius:10px;padding:10px 16px;background:#1e6945;color:#fff;font-weight:600;cursor:pointer}.btn.secondary{background:#edf3ed;color:#315b40}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7f3;padding:14px;border-radius:10px;min-height:44px}.input{padding:11px 13px;border:1px solid #dce5dc;border-radius:10px;font:inherit;max-width:100%}label{display:block;font-size:13px;font-weight:600;margin:14px 0 7px}
-@media(max-width:760px){.site-header{align-items:flex-start;padding:14px 18px;gap:12px;flex-wrap:wrap}.brand{font-size:17px}nav{width:100%;justify-content:flex-start;gap:10px 16px;flex-wrap:nowrap;overflow-x:auto;padding:2px 0 5px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{font-size:12px;flex:0 0 auto}main{padding:36px 18px 60px}.tool-grid{grid-template-columns:1fr 1fr;gap:12px}.tool-card{padding:17px}.hero h1{font-size:42px}}@media(max-width:420px){.tool-grid{grid-template-columns:1fr}}
+:root{font-family:"DM Sans","Noto Sans SC",system-ui,sans-serif;color:#17231d;background:#f5f7f4;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0;min-height:100vh}.site-header{height:auto;min-height:72px;padding:16px max(24px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid #e3e9e3;background:#ffffffed;backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}.brand{display:flex;align-items:center;gap:10px;color:#17231d;text-decoration:none;font-size:19px;font-weight:700;white-space:nowrap}.brand b{color:#668b70}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#17392b;color:#b9f0ca}.site-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(8px,1.2vw,17px);flex-wrap:wrap}.site-nav>a,.nav-dropdown>summary{color:#66736a;text-decoration:none;font-size:13px;white-space:nowrap}.site-nav>a:hover,.nav-dropdown>summary:hover{color:#1e6945}.nav-dropdown{position:relative}.nav-dropdown>summary{list-style:none;display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none}.nav-dropdown>summary::-webkit-details-marker{display:none}.nav-dropdown>summary span{font-size:15px;transition:transform .18s}.nav-dropdown[open]>summary{color:#1e6945}.nav-dropdown[open]>summary span{transform:rotate(180deg)}.nav-menu{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);min-width:176px;padding:8px;background:#fff;border:1px solid #e1e9e1;border-radius:14px;box-shadow:0 14px 36px #203d281c;display:grid;gap:2px;z-index:30}.nav-menu a{display:block;padding:10px 12px;border-radius:9px;color:#526158;text-decoration:none;font-size:13px;white-space:nowrap}.nav-menu a:hover{background:#f0f6f0;color:#1e6945}.category{scroll-margin-top:100px}main{max-width:1120px;margin:0 auto;padding:54px 24px 80px}footer{text-align:center;color:#89958c;font-size:12px;padding:28px;border-top:1px solid #e3e9e3}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#59856a;font-weight:700}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.1;letter-spacing:-.05em;margin:16px 0}.hero p{color:#6d7b71;line-height:1.8;max-width:620px}.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}.tool-card{display:block;padding:22px;border:1px solid #e2e9e2;border-radius:18px;background:#fff;color:inherit;text-decoration:none;transition:.2s}.tool-card:hover{transform:translateY(-3px);border-color:#a8cbb1;box-shadow:0 12px 30px #203d2810}.tool-card .emoji{font-size:24px}.tool-card h3{margin:14px 0 6px;font-size:17px}.tool-card p{margin:0;color:#78857c;font-size:13px;line-height:1.7}.panel{background:white;border:1px solid #e1e9e1;border-radius:20px;padding:24px;margin-top:24px}.panel h1{margin:0 0 8px;font-size:32px}.muted{color:#77847b;line-height:1.7}.field{width:100%;min-height:190px;padding:15px;border:1px solid #dce5dc;border-radius:12px;font:14px/1.7 ui-monospace,monospace;resize:vertical;background:#fbfdfb;color:#203127}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.btn{border:0;border-radius:10px;padding:10px 16px;background:#1e6945;color:#fff;font-weight:600;cursor:pointer}.btn.secondary{background:#edf3ed;color:#315b40}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7f3;padding:14px;border-radius:10px;min-height:44px}.input{padding:11px 13px;border:1px solid #dce5dc;border-radius:10px;font:inherit;max-width:100%}label{display:block;font-size:13px;font-weight:600;margin:14px 0 7px}
+@media(max-width:900px){.site-header{align-items:flex-start;padding:14px 18px;gap:12px;flex-wrap:wrap}.brand{font-size:17px}.site-nav{width:100%;justify-content:flex-start;gap:10px 16px}.site-nav>a,.nav-dropdown>summary{font-size:12px}.nav-menu{left:0;transform:none;top:calc(100% + 10px)}}@media(max-width:760px){main{padding:36px 18px 60px}.tool-grid{grid-template-columns:1fr 1fr;gap:12px}.tool-card{padding:17px}.hero h1{font-size:42px}}@media(max-width:420px){.tool-grid{grid-template-columns:1fr}.site-nav{gap:12px 14px}.nav-menu{min-width:160px}}
 </style>
