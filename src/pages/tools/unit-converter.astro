@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="单位换算 — Clover Tools" description="长度、重量和温度常用单位互换，计算在本地完成。">
+<div class="panel">
+  <div class="eyebrow">CLOVER TOOLS</div><h1>单位换算</h1><p class="muted">长度、重量和温度常用单位互换，计算在本地完成。</p>
+  
+<label>换算类型</label><select class="input" id="kind"><option value="length">长度</option><option value="weight">重量</option><option value="temp">温度</option></select>
+<label>数值</label><input class="input" id="value" type="number" value="1">
+<div class="actions"><select class="input" id="from"></select><span>→</span><select class="input" id="to"></select></div><div id="out" class="result"></div>
+</div>
+</BaseLayout>
+<script>
+const sets={length:{m:1,km:1000,cm:.01,mm:.001,ft:.3048,in:.0254},weight:{kg:1,g:.001,mg:.000001,lb:.45359237},temp:{C:1,F:1,K:1}};const kind=document.querySelector("#kind"),from=document.querySelector("#from"),to=document.querySelector("#to"),value=document.querySelector("#value"),out=document.querySelector("#out");function fill(){from.innerHTML=to.innerHTML="";Object.keys(sets[kind.value]).forEach((u,i)=>{from.add(new Option(u,u));to.add(new Option(u,u))});if(to.options.length>1)to.selectedIndex=1;run()}function run(){let v=Number(value.value),a=from.value,b=to.value;if(!Number.isFinite(v))return out.textContent="请输入有效数字";let result;if(kind.value==="temp"){let c=a==="C"?v:a==="F"?(v-32)*5/9:v-273.15;result=b==="C"?c:b==="F"?c*9/5+32:c+273.15}else result=v*sets[kind.value][a]/sets[kind.value][b];out.textContent=result.toLocaleString("zh-CN",{maximumFractionDigits:8})+" "+b}kind.onchange=fill;[from,to,value].forEach(e=>e.addEventListener("input",run));fill();
+</script>
