@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="全屏时钟 — Clover Tools" description="简洁的大字时钟，适合手机或电脑全屏查看。">
+<div class="panel">
+  <div class="eyebrow">CLOVER TOOLS</div><h1>全屏时钟</h1><p class="muted">简洁的大字时钟，适合手机或电脑全屏查看。</p>
+  
+<div id="clock" style="font-size:clamp(48px,12vw,96px);font-weight:700;text-align:center;padding:35px 0;font-variant-numeric:tabular-nums"></div><div id="date" class="muted" style="text-align:center;font-size:18px"></div><div class="actions" style="justify-content:center"><button class="btn" id="full">全屏显示</button></div>
+</div>
+</BaseLayout>
+<script>
+const c=document.querySelector("#clock"),d=document.querySelector("#date");function tick(){const n=new Date();c.textContent=n.toLocaleTimeString("zh-CN",{hour12:false});d.textContent=n.toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"})}tick();setInterval(tick,1000);document.querySelector("#full").onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+</script>
