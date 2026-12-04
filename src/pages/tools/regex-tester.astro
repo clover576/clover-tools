@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="正则表达式测试器 — Clover Tools" description="在线测试 JavaScript 正则表达式，实时查看匹配结果。">
+<div class="panel"><div class="eyebrow">REGEX TESTER</div><h1>正则表达式测试器</h1><p class="muted">输入 JavaScript 正则表达式和测试文本，查看匹配结果、捕获组与匹配位置。</p>
+<label for="pattern">正则表达式（不需要斜杠包围）</label><div class="actions"><input id="pattern" class="input" value="\\d+" placeholder="例如：\\d+"/><label class="inline-field">标志 <input id="flags" class="input" value="g" placeholder="gimuy"/></label></div>
+<label for="sample">测试文本</label><textarea id="sample" class="field">订单编号：A1024
+联系电话：13800138000
+数量：36</textarea><div id="status" class="muted" role="status">输入后自动测试</div><div id="matches" class="result"></div><label>匹配高亮</label><div id="highlight" class="highlight-box"></div></div>
+</BaseLayout>
+<script>
+const pattern=document.querySelector("#pattern"),flags=document.querySelector("#flags"),sample=document.querySelector("#sample"),status=document.querySelector("#status"),matches=document.querySelector("#matches"),highlight=document.querySelector("#highlight");
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function test(){try{const f=[...new Set(flags.value)].join(""),re=new RegExp(pattern.value,f),text=sample.value;let found=[],m;if(re.global||re.sticky){while((m=re.exec(text))!==null){found.push({value:m[0],index:m.index,groups:m.slice(1)});if(m[0]==="")re.lastIndex++;if(found.length>500)break}}else{m=re.exec(text);if(m)found.push({value:m[0],index:m.index,groups:m.slice(1)})}status.textContent="匹配 "+found.length+" 处";matches.textContent=found.length?found.map((x,i)=>(i+1)+". "+x.value+"（位置 "+x.index+"）"+(x.groups.length?" · 捕获组："+x.groups.join(" / "):"")).join("\n"):"没有匹配结果";let html="",last=0;for(const x of found){html+=esc(text.slice(last,x.index))+"<mark>"+esc(x.value)+"</mark>";last=x.index+x.value.length}highlight.innerHTML=html+esc(text.slice(last))}catch(e){status.textContent="正则表达式错误："+e.message;matches.textContent="";highlight.textContent=sample.value}}
+[pattern,flags,sample].forEach(el=>el.addEventListener("input",test));test();
+</script>
+<style>.inline-field{display:flex!important;align-items:center;gap:8px;margin:0!important}.inline-field .input{width:90px}.highlight-box{min-height:70px;padding:14px;border:1px solid #e2e9e2;border-radius:12px;background:#fbfdfb;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.8 ui-monospace,monospace}.highlight-box mark{background:#d8f2df;color:#174e2c;border-radius:3px;padding:1px 2px}</style>
