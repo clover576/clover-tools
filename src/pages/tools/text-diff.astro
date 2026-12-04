@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="文本差异对比 — Clover Tools" description="逐行比较两段文本，标记新增、删除和相同内容。">
+<div class="panel"><div class="eyebrow">TEXT DIFF</div><h1>文本差异对比</h1><p class="muted">粘贴两段文本，逐行比较差异，适合代码、配置文件和文档校对。</p>
+<div class="diff-inputs"><div><label for="left">原始文本</label><textarea id="left" class="field" placeholder="粘贴原始内容"></textarea></div><div><label for="right">修改后文本</label><textarea id="right" class="field" placeholder="粘贴修改后的内容"></textarea></div></div>
+<div class="actions"><button class="btn" id="compare">比较差异</button><button class="btn secondary" id="swap">交换文本</button><button class="btn secondary" id="clear">清空</button></div><div id="summary" class="muted" role="status">等待比较</div><div id="result" class="diff-result"></div></div>
+</BaseLayout>
+<script>
+const left=document.querySelector("#left"),right=document.querySelector("#right"),result=document.querySelector("#result"),summary=document.querySelector("#summary");
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function compare(){const a=left.value.split(/\r?\n/),b=right.value.split(/\r?\n/);if(a.length*b.length>90000){summary.textContent="文本过长，请分段比较（单次建议不超过 300 行）";return}const dp=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);let i=0,j=0,html=[],added=0,removed=0,same=0;while(i<a.length||j<b.length){if(i<a.length&&j<b.length&&a[i]===b[j]){html.push('<div class="same"><span> </span>'+esc(a[i]||" ")+'</div>');i++;j++;same++}else if(j<b.length&&(i===a.length||dp[i][j+1]>=dp[i+1][j])){html.push('<div class="added"><span>+</span>'+esc(b[j]||" ")+'</div>');j++;added++}else{html.push('<div class="removed"><span>−</span>'+esc(a[i]||" ")+'</div>');i++;removed++}}result.innerHTML=html.join("");summary.textContent="新增 "+added+" 行 · 删除 "+removed+" 行 · 相同 "+same+" 行"}
+document.querySelector("#compare").onclick=compare;document.querySelector("#swap").onclick=()=>{[left.value,right.value]=[right.value,left.value];compare()};document.querySelector("#clear").onclick=()=>{left.value=right.value="";result.textContent="";summary.textContent="已清空"};
+</script>
+<style>.diff-inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.diff-inputs .field{min-height:220px}.diff-result{margin-top:12px;border:1px solid #e2e9e2;border-radius:12px;overflow:auto;font:12px/1.7 ui-monospace,monospace}.diff-result>div{display:flex;gap:12px;padding:3px 10px;white-space:pre-wrap;overflow-wrap:anywhere}.diff-result span{flex:0 0 14px;color:#849188}.diff-result .added{background:#e8f7eb;color:#205b35}.diff-result .removed{background:#fff0ef;color:#a33b35}@media(max-width:650px){.diff-inputs{grid-template-columns:1fr}.diff-inputs .field{min-height:150px}}</style>
