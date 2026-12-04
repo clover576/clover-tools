@@ -37,7 +37,7 @@ const total=groups.reduce((sum,g)=>sum+g.tools.length,0);
   <div><strong>{total}</strong><span>实用工具</span></div><div><strong>{groups.length}</strong><span>功能分类</span></div><div><strong>0</strong><span>注册门槛</span></div><div><strong>100%</strong><span>即开即用</span></div>
 </section>
 <section class="toolbox" id="categories">
-  <div class="section-heading"><div><div class="eyebrow">FIND YOUR TOOL</div><h2>探索工具箱</h2><p>按使用场景整理，展开分类即可找到需要的工具。</p></div><span class="total-pill">{total} 个工具 <span>↗</span></span></div>
+  <div class="section-heading"><div><div class="eyebrow">FIND YOUR TOOL</div><h2>探索工具箱</h2><p>按使用场景整理，展开分类即可找到需要的工具。</p></div><span class="total-pill" data-total={total}>{total} 个工具 <span>↗</span></span></div>
   <div class="tool-search"><span>⌕</span><input id="tool-search" type="search" placeholder="搜索工具名称或功能，例如：二维码、JSON、图片…" aria-label="搜索工具"/><button id="clear-search" type="button">清除</button></div>
   <div class="category-list" id="category-list">
     {groups.map((group,index)=><details class="category" id={"category-" + group.en.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")} open={index===0}>
@@ -50,7 +50,7 @@ const total=groups.reduce((sum,g)=>sum+g.tools.length,0);
 
 <script>
 const search=document.querySelector("#tool-search"),clear=document.querySelector("#clear-search"),categories=[...document.querySelectorAll(".category")];
-function filterTools(){const q=search.value.trim().toLocaleLowerCase();let count=0;categories.forEach(category=>{let visible=0;category.querySelectorAll(".tool-card").forEach(card=>{const match=!q||card.textContent.toLocaleLowerCase().includes(q);card.hidden=!match;if(match)visible++});category.hidden=visible===0;count+=visible;if(q&&visible)category.open=true});document.querySelector(".total-pill").innerHTML=q?("找到 "+count+" 个工具"):"{total} 个工具 <span>↗</span>"}
+function filterTools(){const q=search.value.trim().toLocaleLowerCase();let count=0;categories.forEach(category=>{let visible=0;category.querySelectorAll(".tool-card").forEach(card=>{const match=!q||card.textContent.toLocaleLowerCase().includes(q);card.hidden=!match;if(match)visible++});category.hidden=visible===0;count+=visible;if(q&&visible)category.open=true});const pill=document.querySelector(".total-pill");pill.textContent=q?("找到 "+count+" 个工具"):(pill.dataset.total+" 个工具")}
 search.addEventListener("input",filterTools);clear.addEventListener("click",()=>{search.value="";filterTools();search.focus()});
 </script>
 </BaseLayout>
