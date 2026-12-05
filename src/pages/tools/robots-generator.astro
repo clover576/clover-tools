@@ -1,32 +1,166 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
-<BaseLayout title="robots.txt 生成器 — Clover Tools" description="在线 robots.txt 生成器，可视化配置搜索引擎爬虫规则、Allow、Disallow 和 Sitemap 地址，实时生成文件内容。">
-<section class="panel">
-  <div class="eyebrow">WEBSITE OWNER TOOL</div><h1>robots.txt 生成器</h1><p class="muted">按需配置搜索引擎爬虫规则，实时生成 robots.txt 内容。生成结果可复制保存为 robots.txt 并放到网站根目录。</p>
-  <label for="preset">规则模板</label><select class="input" id="preset"><option value="all">允许所有爬虫抓取</option><option value="block">禁止所有爬虫抓取</option><option value="common">常见网站后台保护</option><option value="custom">自定义规则</option></select>
-  <label for="agent">User-agent</label><input class="input" id="agent" value="*" placeholder="例如 * 或 Googlebot">
-  <label for="disallow">Disallow（每行一条路径）</label><textarea class="field small" id="disallow" placeholder="/admin/&#10;/private/"></textarea>
-  <label for="allow">Allow（每行一条路径）</label><textarea class="field small" id="allow" placeholder="/admin/public/"></textarea>
-  <label for="sitemap">Sitemap 完整地址（可选）</label><input class="input" id="sitemap" type="url" placeholder="https://example.com/sitemap.xml">
-  <label class="check"><input id="crawl-delay" type="checkbox"> 添加 Crawl-delay（部分爬虫支持）</label>
-  <div id="delay-wrap" hidden><label for="delay">延迟秒数</label><input class="input" id="delay" type="number" min="1" max="60" value="10"></div>
-  <label for="robots-output">生成结果</label><textarea class="field output" id="robots-output" readonly></textarea>
-  <div class="actions"><button class="btn" id="copy" type="button">复制内容</button><button class="btn secondary" id="download" type="button">下载 robots.txt</button></div>
-  <p class="hint">注意：robots.txt 是爬虫抓取规则，不是访问权限控制。禁止抓取不代表内容不会被发现或访问，请勿用它保护敏感页面。</p>
-  <div class="message" id="message" role="status"></div>
+<BaseLayout title="robots.txt 生成器 — Clover Tools" description="专业在线 robots.txt 生成器，支持 Google、Bing、百度、Yandex、DuckDuckGo 及 AI 爬虫独立规则配置，提供模板、规则检查、实时预览和文件下载。">
+<section class="panel robots-panel">
+  <div class="eyebrow">SEO & CRAWLER CONTROL</div>
+  <h1>robots.txt 专业生成器</h1>
+  <p class="muted">分别管理通用搜索爬虫、主流搜索引擎和 AI 爬虫的抓取规则，实时生成标准 robots.txt 文件。</p>
+
+  <div class="toolbar">
+    <div class="toolbar-field"><label for="preset">快速模板</label><select class="input" id="preset"><option value="custom">自定义配置</option><option value="allow">允许所有爬虫</option><option value="block">禁止所有爬虫</option><option value="cms">常见网站后台保护</option><option value="astro">Astro 静态网站</option><option value="next">Next.js 网站</option></select></div>
+    <button class="btn secondary" id="reset" type="button">恢复默认</button>
+  </div>
+
+  <section class="rule-section">
+    <div class="section-heading"><div><h2>通用爬虫规则</h2><p>适用于未单独匹配其他 User-agent 的爬虫</p></div><label class="switch"><input type="checkbox" id="enable-star" checked><span>启用</span></label></div>
+    <div class="rule-grid">
+      <div><label for="star-disallow">禁止抓取（Disallow）</label><textarea class="field rule-input" id="star-disallow" placeholder="/admin/&#10;/private/&#10;/api/"></textarea></div>
+      <div><label for="star-allow">允许抓取（Allow）</label><textarea class="field rule-input" id="star-allow" placeholder="/admin/public/"></textarea></div>
+    </div>
+  </section>
+
+  <section class="rule-section">
+    <div class="section-heading"><div><h2>搜索引擎专属规则</h2><p>勾选需要单独设置的爬虫；未勾选的搜索引擎遵循通用规则</p></div></div>
+    <div class="engine-grid">
+      <article class="engine-card"><label class="engine-title"><input class="engine-toggle" type="checkbox" data-engine="Googlebot"><span><b>Google</b><small>Googlebot · 网页搜索</small></span></label><div class="engine-fields" data-fields="Googlebot" hidden><label>Disallow<textarea class="field" data-rule="Googlebot-disallow" placeholder="/private/"></textarea></label><label>Allow<textarea class="field" data-rule="Googlebot-allow" placeholder="/"></textarea></label></div></article>
+      <article class="engine-card"><label class="engine-title"><input class="engine-toggle" type="checkbox" data-engine="Bingbot"><span><b>Bing</b><small>Bingbot · 必应搜索</small></span></label><div class="engine-fields" data-fields="Bingbot" hidden><label>Disallow<textarea class="field" data-rule="Bingbot-disallow" placeholder="/private/"></textarea></label><label>Allow<textarea class="field" data-rule="Bingbot-allow" placeholder="/"></textarea></label></div></article>
+      <article class="engine-card"><label class="engine-title"><input class="engine-toggle" type="checkbox" data-engine="Baiduspider"><span><b>百度</b><small>Baiduspider · 百度搜索</small></span></label><div class="engine-fields" data-fields="Baiduspider" hidden><label>Disallow<textarea class="field" data-rule="Baiduspider-disallow" placeholder="/private/"></textarea></label><label>Allow<textarea class="field" data-rule="Baiduspider-allow" placeholder="/"></textarea></label></div></article>
+      <article class="engine-card"><label class="engine-title"><input class="engine-toggle" type="checkbox" data-engine="YandexBot"><span><b>Yandex</b><small>YandexBot · 俄罗斯搜索</small></span></label><div class="engine-fields" data-fields="YandexBot" hidden><label>Disallow<textarea class="field" data-rule="YandexBot-disallow" placeholder="/private/"></textarea></label><label>Allow<textarea class="field" data-rule="YandexBot-allow" placeholder="/"></textarea></label></div></article>
+      <article class="engine-card"><label class="engine-title"><input class="engine-toggle" type="checkbox" data-engine="DuckDuckBot"><span><b>DuckDuckGo</b><small>DuckDuckBot · 隐私搜索</small></span></label><div class="engine-fields" data-fields="DuckDuckBot" hidden><label>Disallow<textarea class="field" data-rule="DuckDuckBot-disallow" placeholder="/private/"></textarea></label><label>Allow<textarea class="field" data-rule="DuckDuckBot-allow" placeholder="/"></textarea></label></div></article>
+      <article class="engine-card"><label class="engine-title"><input class="engine-toggle" type="checkbox" data-engine="Applebot"><span><b>Apple</b><small>Applebot · Apple 搜索</small></span></label><div class="engine-fields" data-fields="Applebot" hidden><label>Disallow<textarea class="field" data-rule="Applebot-disallow" placeholder="/private/"></textarea></label><label>Allow<textarea class="field" data-rule="Applebot-allow" placeholder="/"></textarea></label></div></article>
+    </div>
+  </section>
+
+  <section class="rule-section">
+    <div class="section-heading"><div><h2>AI 爬虫规则</h2><p>可单独控制 AI 训练与搜索相关爬虫</p></div></div>
+    <div class="engine-grid">
+      <article class="engine-card"><label class="engine-title"><input class="engine-toggle" type="checkbox" data-engine="GPTBot"><span><b>OpenAI 训练爬虫</b><small>GPTBot</small></span></label><div class="engine-fields" data-fields="GPTBot" hidden><label>Disallow<textarea class="field" data-rule="GPTBot-disallow" placeholder="/"></textarea></label><label>Allow<textarea class="field" data-rule="GPTBot-allow"></textarea></label></div></article>
+      <article class="engine-card"><label class="engine-title"><input class="engine-toggle" type="checkbox" data-engine="OAI-SearchBot"><span><b>OpenAI 搜索爬虫</b><small>OAI-SearchBot</small></span></label><div class="engine-fields" data-fields="OAI-SearchBot" hidden><label>Disallow<textarea class="field" data-rule="OAI-SearchBot-disallow" placeholder="/"></textarea></label><label>Allow<textarea class="field" data-rule="OAI-SearchBot-allow"></textarea></label></div></article>
+      <article class="engine-card"><label class="engine-title"><input class="engine-toggle" type="checkbox" data-engine="ClaudeBot"><span><b>Anthropic</b><small>ClaudeBot</small></span></label><div class="engine-fields" data-fields="ClaudeBot" hidden><label>Disallow<textarea class="field" data-rule="ClaudeBot-disallow" placeholder="/"></textarea></label><label>Allow<textarea class="field" data-rule="ClaudeBot-allow"></textarea></label></div></article>
+    </div>
+  </section>
+
+  <section class="rule-section">
+    <h2>站点级设置</h2>
+    <div class="site-settings">
+      <div><label for="sitemap">Sitemap 地址</label><input class="input" id="sitemap" type="url" placeholder="https://example.com/sitemap.xml"></div>
+      <div><label for="crawl-delay">通用 Crawl-delay（秒）</label><input class="input" id="crawl-delay" type="number" min="1" max="60" placeholder="留空则不添加"></div>
+    </div>
+    <p class="hint">Crawl-delay 并非所有搜索引擎都支持，Google 不支持该指令；如需控制 Google 抓取频率，请使用 Google Search Console 提供的相关设置。</p>
+  </section>
+
+  <section class="output-section">
+    <div class="output-heading"><div><h2>robots.txt 预览</h2><p id="summary">正在生成规则…</p></div><span class="live-tag">实时生成</span></div>
+    <textarea class="field output" id="robots-output" readonly spellcheck="false" aria-label="robots.txt 生成结果"></textarea>
+    <div class="actions"><button class="btn" id="copy" type="button">复制内容</button><button class="btn secondary" id="download" type="button">下载 robots.txt</button></div>
+    <div class="validation" id="validation" role="status" aria-live="polite"></div>
+  </section>
+  <div class="notice"><b>使用提醒</b><p>robots.txt 只是爬虫抓取建议，不是访问权限控制。禁止抓取不代表页面不会被收录或访问。敏感内容应使用登录验证或服务器权限控制。不同搜索引擎对规则扩展的支持可能不同。</p></div>
 </section>
 </BaseLayout>
+
 <style>
-.input{display:block;width:100%;min-height:44px;border:1px solid #dce6dc;border-radius:12px;background:#fbfdfb;color:#203127;padding:11px 13px;outline:none}.input:focus{border-color:#83b493;box-shadow:0 0 0 3px #4d9b6820}.small{min-height:100px!important}.output{min-height:180px!important}.check{display:flex!important;align-items:center;gap:8px;margin:12px 0!important}.check input{accent-color:#286b4b}.hint{font-size:12px;line-height:1.8;color:#87938a}.message{font-size:12px;color:#398052}
+.robots-panel{max-width:940px}.toolbar{display:flex;align-items:end;gap:12px;margin:22px 0 26px}.toolbar-field{flex:1}.toolbar-field label{margin-top:0}.toolbar .btn{min-height:44px}.rule-section{border-top:1px solid #e8eee8;padding:24px 0}.rule-section h2,.output-heading h2{font-size:17px;letter-spacing:-.02em;margin:0 0 6px}.section-heading,.output-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}.section-heading p,.output-heading p{font-size:12px;color:#849087;margin:0;line-height:1.6}.switch{display:flex!important;align-items:center;gap:7px;margin:0!important;white-space:nowrap}.switch input,.engine-title input{accent-color:#286b4b;width:16px;height:16px}.rule-grid,.site-settings{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rule-grid label,.site-settings label,.engine-fields label{display:block;margin:0 0 8px!important}.rule-input{min-height:100px!important}.engine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.engine-card{border:1px solid #e5ece5;border-radius:14px;padding:13px;background:#fcfdfc;min-width:0}.engine-title{display:flex!important;align-items:center;gap:10px;margin:0!important;cursor:pointer}.engine-title span{display:grid;gap:3px}.engine-title b{font-size:13px;color:#33463a}.engine-title small{font-size:11px;color:#8a968d;font-weight:400}.engine-fields{border-top:1px solid #e8eee8;margin-top:12px;padding-top:12px}.engine-fields label{font-size:11px!important;color:#718076!important}.engine-fields .field{min-height:66px!important;margin-top:6px;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}.engine-fields label+label{margin-top:10px!important}.site-settings .input{margin-top:0}.hint{font-size:11px;line-height:1.8;color:#89958c;margin:10px 0 0}.output-section{border:1px solid #dfe9df;background:#f8fbf8;border-radius:17px;padding:18px}.output-heading{align-items:flex-start}.live-tag{font-size:10px;color:#36734d;background:#e9f4eb;border-radius:20px;padding:5px 9px;white-space:nowrap}.output{min-height:270px!important;background:#17251d!important;color:#d9f0df!important;border-color:#17251d!important;font:12px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace!important}.output:focus{box-shadow:none!important}.actions{margin-bottom:0}.validation{font-size:12px;line-height:1.7;color:#5e7965;margin-top:10px;min-height:18px}.validation.warning{color:#a66a26}.notice{margin-top:18px;padding:14px 16px;background:#f4f7f2;border:1px solid #e6ece4;border-radius:13px}.notice b{font-size:12px;color:#536a58}.notice p{font-size:11px;line-height:1.8;color:#7d897f;margin:5px 0 0}
+@media(max-width:620px){.toolbar{align-items:stretch;flex-direction:column}.toolbar .btn{width:100%}.rule-grid,.site-settings,.engine-grid{grid-template-columns:1fr}.section-heading{align-items:flex-start}.output-section{padding:14px}.output{min-height:230px!important}.panel{padding:20px 16px}}
 </style>
+
 <script>
-const preset=document.querySelector("#preset"),agent=document.querySelector("#agent"),disallow=document.querySelector("#disallow"),allow=document.querySelector("#allow"),sitemap=document.querySelector("#sitemap"),crawl=document.querySelector("#crawl-delay"),delay=document.querySelector("#delay"),delayWrap=document.querySelector("#delay-wrap"),output=document.querySelector("#robots-output"),message=document.querySelector("#message");
-function lines(value){return value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean)}
-function generate(){const a=agent.value.trim()||"*";const d=lines(disallow.value),al=lines(allow.value);let text=`User-agent: ${a}\n`;if(!d.length&&!al.length)text+="Disallow:\n";al.forEach(v=>text+=`Allow: ${v}\n`);d.forEach(v=>text+=`Disallow: ${v}\n`);if(crawl.checked)text+=`Crawl-delay: ${Math.max(1,Math.min(60,Number(delay.value)||10))}\n`;if(sitemap.value.trim()){try{const u=new URL(sitemap.value.trim());if(!["http:","https:"].includes(u.protocol))throw Error();text+=`\nSitemap: ${u.href}\n`}catch{text+="\n# Sitemap 地址无效，请填写完整的 http 或 https URL\n"}}output.value=text.trimEnd()+"\n"}
-function applyPreset(){if(preset.value==="all"){agent.value="*";disallow.value="";allow.value=""}if(preset.value==="block"){agent.value="*";disallow.value="/";allow.value=""}if(preset.value==="common"){agent.value="*";disallow.value="/admin/\n/private/\n/api/";allow.value="/admin/public/"}generate()}
-[preset,agent,disallow,allow,sitemap,delay,crawl].forEach(el=>el.addEventListener("input",()=>{if(el===crawl)delayWrap.hidden=!crawl.checked;generate()}));preset.addEventListener("change",applyPreset);
-document.querySelector("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(output.value);message.textContent="已复制 robots.txt 内容"}catch{output.select();message.textContent="请手动复制内容"}});
-document.querySelector("#download").addEventListener("click",()=>{const blob=new Blob([output.value],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="robots.txt";a.click();URL.revokeObjectURL(url);message.textContent="已生成下载文件"});
+const preset=document.querySelector("#preset");
+const enableStar=document.querySelector("#enable-star");
+const starDisallow=document.querySelector("#star-disallow");
+const starAllow=document.querySelector("#star-allow");
+const sitemap=document.querySelector("#sitemap");
+const crawlDelay=document.querySelector("#crawl-delay");
+const output=document.querySelector("#robots-output");
+const summary=document.querySelector("#summary");
+const validation=document.querySelector("#validation");
+const engines=[...document.querySelectorAll(".engine-toggle")];
+const ruleLines=(value)=>value.split(/\r?\n/).map((item)=>item.trim()).filter(Boolean);
+const getRule=(engine,type)=>document.querySelector('[data-rule="'+engine+"-"+type+'"]');
+function addGroup(lines,agent,allow,disallow){
+  if(!allow.length&&!disallow.length)return;
+  lines.push("User-agent: "+agent);
+  allow.forEach((path)=>lines.push("Allow: "+path));
+  disallow.forEach((path)=>lines.push("Disallow: "+path));
+}
+function generate(){
+  const lines=[];
+  const enabled=[];
+  const warnings=[];
+  if(enableStar.checked){
+    enabled.push("*");
+    addGroup(lines,"*",ruleLines(starAllow.value),ruleLines(starDisallow.value));
+    if(!ruleLines(starAllow.value).length&&!ruleLines(starDisallow.value).length)lines.push("User-agent: *","Disallow:");
+  }
+  engines.forEach((toggle)=>{
+    if(!toggle.checked)return;
+    const name=toggle.dataset.engine;
+    enabled.push(name);
+    const allow=ruleLines(getRule(name,"allow").value);
+    const disallow=ruleLines(getRule(name,"disallow").value);
+    if(!allow.length&&!disallow.length){warnings.push(name+" 已启用但没有设置规则");return;}
+    addGroup(lines,name,allow,disallow);
+  });
+  const delay=Number(crawlDelay.value);
+  if(crawlDelay.value.trim()&&Number.isFinite(delay)&&delay>=1&&delay<=60){
+    if(enableStar.checked)lines.push("Crawl-delay: "+delay);
+    else warnings.push("Crawl-delay 未添加：请启用通用爬虫规则后使用");
+  }else if(crawlDelay.value.trim()){warnings.push("Crawl-delay 请输入 1–60 之间的整数");}
+  let sitemapLine="";
+  if(sitemap.value.trim()){
+    try{
+      const url=new URL(sitemap.value.trim());
+      if(url.protocol!=="http:"&&url.protocol!=="https:")throw new Error("invalid");
+      sitemapLine="Sitemap: "+url.href;
+    }catch(error){warnings.push("Sitemap 地址无效，请填写完整的 http 或 https URL");}
+  }
+  if(sitemapLine){if(lines.length)lines.push("");lines.push(sitemapLine);}
+  output.value=(lines.length?lines.join("\n"):"# 尚未启用任何爬虫规则")+"\n";
+  summary.textContent=enabled.length+" 组 User-agent 规则 · "+(lines.filter((line)=>/^(Allow|Disallow):/.test(line)).length)+" 条路径规则";
+  validation.className=warnings.length?"validation warning":"validation";
+  validation.textContent=warnings.length?warnings.join("；"):"规则已实时更新。建议发布前检查每条路径是否符合预期。";
+}
+function setPreset(value){
+  enableStar.checked=true;
+  starAllow.value="";
+  starDisallow.value="";
+  engines.forEach((toggle)=>{
+    toggle.checked=false;
+    const name=toggle.dataset.engine;
+    getRule(name,"allow").value="";
+    getRule(name,"disallow").value="";
+  });
+  crawlDelay.value="";
+  if(value==="block")starDisallow.value="/";
+  if(value==="cms")starDisallow.value="/admin/\n/private/\n/api/\n/login/";
+  if(value==="astro")starDisallow.value="/admin/\n/private/\n/api/\n/search/";
+  if(value==="next")starDisallow.value="/admin/\n/api/\n/private/\n/_next/";
+  if(value==="allow")starDisallow.value="";
+  generate();
+}
+preset.addEventListener("change",()=>setPreset(preset.value));
+document.querySelector("#reset").addEventListener("click",()=>{
+  preset.value="custom";setPreset("custom");sitemap.value="";enableStar.checked=true;generate();
+});
+[enableStar,starDisallow,starAllow,sitemap,crawlDelay].forEach((element)=>element.addEventListener("input",generate));
+engines.forEach((toggle)=>{
+  toggle.addEventListener("change",()=>{
+    const fields=document.querySelector('[data-fields="'+toggle.dataset.engine+'"]');
+    fields.hidden=!toggle.checked;
+    generate();
+  });
+});
+document.querySelectorAll("[data-rule]").forEach((field)=>field.addEventListener("input",generate));
+document.querySelector("#copy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(output.value);validation.className="validation";validation.textContent="已复制 robots.txt 内容";}
+  catch(error){output.focus();output.select();validation.textContent="浏览器未授权剪贴板，请手动复制";}
+});
+document.querySelector("#download").addEventListener("click",()=>{
+  const blob=new Blob([output.value],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");link.href=url;link.download="robots.txt";link.click();
+  URL.revokeObjectURL(url);
+});
 generate();
 </script>
