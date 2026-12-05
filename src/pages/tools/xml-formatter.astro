@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<section class="panel">
+  <div class="eyebrow">DEVELOPER TOOL</div><h1>XML 格式化与校验</h1><p class="muted">格式化、压缩并检查 XML 语法。内容仅在当前浏览器处理，不会上传。</p>
+  <label for="xml-input">XML 内容</label><textarea class="field" id="xml-input" placeholder="在这里粘贴 XML 内容…"></textarea>
+  <div class="actions"><button class="btn" id="format" type="button">格式化</button><button class="btn secondary" id="minify" type="button">压缩</button><button class="btn secondary" id="validate" type="button">校验</button><button class="btn secondary" id="clear" type="button">清空</button></div>
+  <div class="message" id="message" role="status">等待输入 XML</div>
+  <label for="xml-output">处理结果</label><textarea class="field" id="xml-output" readonly placeholder="处理结果会显示在这里…"></textarea>
+  <div class="actions"><button class="btn secondary" id="copy" type="button">复制结果</button></div>
+  <p class="hint">提示：校验基于浏览器 XML 解析器，主要检查 XML 是否格式良好；不执行 XSD 或 DTD 模式验证。</p>
+</section>
+</BaseLayout>
+<style>
+#xml-input,#xml-output{min-height:230px}.message{padding:11px 13px;border-radius:10px;background:#f1f6f1;color:#55705c;font-size:12px}.message.error{background:#fff1ef;color:#b3483b}.message.success{background:#edf7ef;color:#287247}.hint{font-size:12px;color:#849087;line-height:1.8}
+</style>
+<script>
+const input=document.querySelector("#xml-input"),output=document.querySelector("#xml-output"),message=document.querySelector("#message");
+function parse(){const source=input.value.trim();if(!source)throw Error("请先输入 XML 内容");const doc=new DOMParser().parseFromString(source,"application/xml");const error=doc.querySelector("parsererror");if(error)throw Error(error.textContent?.replace(/\s+/g," ").slice(0,260)||"XML 语法错误");return new XMLSerializer().serializeToString(doc)}
+function showError(err){message.className="message error";message.textContent="校验失败："+err.message}
+function formatXml(xml){const tokens=xml.replace(/>\s*</g,"><").match(/<\?[^?]*\?>|<!--[^]*?-->|<!\[CDATA\[[^]*?\]\]>|<[^>]+>|[^<]+/g)||[];let depth=0;const lines=[];for(const token of tokens){if(!token.trim())continue;if(/^<\//.test(token))depth=Math.max(0,depth-1);lines.push("  ".repeat(depth)+token.trim());if(/^<[^!?/][^>]*[^/]?>$/.test(token)&&!/<\/[^>]+>$/.test(token)&&!/^<[^>]+\/>$/.test(token)&&!/^<[^>]+\s[^>]*\/>$/.test(token))depth++}return lines.join("\n")}
+function run(mode){try{const xml=parse();let result=xml;if(mode==="format")result=formatXml(xml);if(mode==="minify")result=xml.replace(/>\s+</g,"><").trim();output.value=result;message.className="message success";message.textContent=mode==="validate"?"XML 语法正确":"处理成功"}catch(err){showError(err)}}
+document.querySelector("#format").addEventListener("click",()=>run("format"));document.querySelector("#minify").addEventListener("click",()=>run("minify"));document.querySelector("#validate").addEventListener("click",()=>run("validate"));document.querySelector("#clear").addEventListener("click",()=>{input.value="";output.value="";message.className="message";message.textContent="已清空"});document.querySelector("#copy").addEventListener("click",async()=>{if(!output.value)return;try{await navigator.clipboard.writeText(output.value);message.className="message success";message.textContent="结果已复制"}catch{output.select();message.textContent="请手动复制结果"}});
+</script>
