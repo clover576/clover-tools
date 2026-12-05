@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="CSS 渐变生成器 — Clover Tools" description="在线 CSS 渐变生成器，可视化调整渐变方向和颜色，实时预览并复制 linear-gradient CSS 代码。">
+<section class="panel">
+  <div class="eyebrow">CSS DESIGN TOOL</div><h1>CSS 渐变生成器</h1><p class="muted">可视化调整渐变方向与颜色，实时预览并复制 CSS 代码。所有操作均在浏览器本地完成。</p>
+  <div class="preview" id="preview" aria-label="渐变预览"></div>
+  <div class="controls">
+    <div class="control"><label for="angle">渐变角度 <output id="angle-value">135°</output></label><input id="angle" type="range" min="0" max="360" value="135"></div>
+    <div class="color-row"><div><label for="color1">起始颜色</label><input id="color1" type="color" value="#286b4b"></div><div><label for="color2">结束颜色</label><input id="color2" type="color" value="#b9dfc2"></div></div>
+    <div class="actions"><button class="btn secondary" id="swap" type="button">交换颜色</button><button class="btn secondary" id="random" type="button">随机配色</button></div>
+  </div>
+  <label for="css-output">CSS 代码</label><textarea class="field output" id="css-output" readonly></textarea>
+  <div class="actions"><button class="btn" id="copy" type="button">复制 CSS</button><span class="status" id="status" role="status"></span></div>
+</section>
+</BaseLayout>
+<style>
+.preview{height:220px;border-radius:18px;border:1px solid #dce7dc;margin:22px 0;background:linear-gradient(135deg,#286b4b,#b9dfc2)}.controls{display:grid;gap:18px}.control label,.color-row label{display:flex;justify-content:space-between;align-items:center;margin:0 0 9px}.control output{color:#286b4b;font-weight:800}.control input{width:100%;accent-color:#286b4b}.color-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.color-row input{width:100%;height:48px;padding:4px;border:1px solid #dce6dc;border-radius:10px;background:#fff}.output{min-height:76px!important}.status{font-size:12px;color:#398052}
+</style>
+<script>
+const angle=document.querySelector("#angle"),angleValue=document.querySelector("#angle-value"),color1=document.querySelector("#color1"),color2=document.querySelector("#color2"),preview=document.querySelector("#preview"),output=document.querySelector("#css-output"),status=document.querySelector("#status");
+function update(){const css=`linear-gradient(${angle.value}deg, ${color1.value}, ${color2.value})`;preview.style.background=css;output.value=`background: ${css};`;angleValue.textContent=angle.value+"°";status.textContent=""}
+[angle,color1,color2].forEach(el=>el.addEventListener("input",update));
+document.querySelector("#swap").addEventListener("click",()=>{const v=color1.value;color1.value=color2.value;color2.value=v;update()});
+document.querySelector("#random").addEventListener("click",()=>{const hex=()=>"#"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0");color1.value=hex();color2.value=hex();update()});
+document.querySelector("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(output.value);status.textContent="已复制"}catch{output.select();status.textContent="请手动复制"}});
+update();
+</script>
