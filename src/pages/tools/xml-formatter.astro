@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
+
+<BaseLayout title="XML 格式化与校验 — Clover Tools" description="在线 XML 格式化、压缩与语法校验工具，支持本地处理 XML 内容，无需上传。">
 <section class="panel">
   <div class="eyebrow">DEVELOPER TOOL</div><h1>XML 格式化与校验</h1><p class="muted">格式化、压缩并检查 XML 语法。内容仅在当前浏览器处理，不会上传。</p>
   <label for="xml-input">XML 内容</label><textarea class="field" id="xml-input" placeholder="在这里粘贴 XML 内容…"></textarea>
@@ -16,9 +18,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 </style>
 <script>
 const input=document.querySelector("#xml-input"),output=document.querySelector("#xml-output"),message=document.querySelector("#message");
-function parse(){const source=input.value.trim();if(!source)throw Error("请先输入 XML 内容");const doc=new DOMParser().parseFromString(source,"application/xml");const error=doc.querySelector("parsererror");if(error)throw Error(error.textContent?.replace(/\s+/g," ").slice(0,260)||"XML 语法错误");return new XMLSerializer().serializeToString(doc)}
+function parse(){const source=input.value.trim();if(!source)throw Error("请先输入 XML 内容");const doc=new DOMParser().parseFromString(source,"application/xml");const error=doc.querySelector("parsererror");if(error)throw Error(error.textContent?.replace(/\\s+/g," ").slice(0,260)||"XML 语法错误");return new XMLSerializer().serializeToString(doc)}
 function showError(err){message.className="message error";message.textContent="校验失败："+err.message}
-function formatXml(xml){const tokens=xml.replace(/>\s*</g,"><").match(/<\?[^?]*\?>|<!--[^]*?-->|<!\[CDATA\[[^]*?\]\]>|<[^>]+>|[^<]+/g)||[];let depth=0;const lines=[];for(const token of tokens){if(!token.trim())continue;if(/^<\//.test(token))depth=Math.max(0,depth-1);lines.push("  ".repeat(depth)+token.trim());if(/^<[^!?/][^>]*[^/]?>$/.test(token)&&!/<\/[^>]+>$/.test(token)&&!/^<[^>]+\/>$/.test(token)&&!/^<[^>]+\s[^>]*\/>$/.test(token))depth++}return lines.join("\n")}
-function run(mode){try{const xml=parse();let result=xml;if(mode==="format")result=formatXml(xml);if(mode==="minify")result=xml.replace(/>\s+</g,"><").trim();output.value=result;message.className="message success";message.textContent=mode==="validate"?"XML 语法正确":"处理成功"}catch(err){showError(err)}}
+function formatXml(xml){const tokens=xml.replace(/>\\s*</g,"><").match(/<\\?[^?]*\\?>|<!--[\\s\\S]*?-->|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>|<[^>]+>|[^<]+/g)||[];let depth=0;const lines=[];for(const token of tokens){if(!token.trim())continue;if(/^<\\//.test(token))depth=Math.max(0,depth-1);lines.push("  ".repeat(depth)+token.trim());if(/^<[^!?/][^>]*[^/]?>$/.test(token)&&!/<\\/[^>]+>$/.test(token)&&!/^<[^>]+\\/>$/.test(token)&&!/^<[^>]+\\s[^>]*\\/>$/.test(token))depth++}return lines.join("\\n")}
+function run(mode){try{const xml=parse();let result=xml;if(mode==="format")result=formatXml(xml);if(mode==="minify")result=xml.replace(/>\\s+</g,"><").trim();output.value=result;message.className="message success";message.textContent=mode==="validate"?"XML 语法正确":"处理成功"}catch(err){showError(err)}}
 document.querySelector("#format").addEventListener("click",()=>run("format"));document.querySelector("#minify").addEventListener("click",()=>run("minify"));document.querySelector("#validate").addEventListener("click",()=>run("validate"));document.querySelector("#clear").addEventListener("click",()=>{input.value="";output.value="";message.className="message";message.textContent="已清空"});document.querySelector("#copy").addEventListener("click",async()=>{if(!output.value)return;try{await navigator.clipboard.writeText(output.value);message.className="message success";message.textContent="结果已复制"}catch{output.select();message.textContent="请手动复制结果"}});
 </script>
