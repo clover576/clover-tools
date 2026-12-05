@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="robots.txt 生成器 — Clover Tools" description="在线 robots.txt 生成器，可视化配置搜索引擎爬虫规则、Allow、Disallow 和 Sitemap 地址，实时生成文件内容。">
+<section class="panel">
+  <div class="eyebrow">WEBSITE OWNER TOOL</div><h1>robots.txt 生成器</h1><p class="muted">按需配置搜索引擎爬虫规则，实时生成 robots.txt 内容。生成结果可复制保存为 robots.txt 并放到网站根目录。</p>
+  <label for="preset">规则模板</label><select class="input" id="preset"><option value="all">允许所有爬虫抓取</option><option value="block">禁止所有爬虫抓取</option><option value="common">常见网站后台保护</option><option value="custom">自定义规则</option></select>
+  <label for="agent">User-agent</label><input class="input" id="agent" value="*" placeholder="例如 * 或 Googlebot">
+  <label for="disallow">Disallow（每行一条路径）</label><textarea class="field small" id="disallow" placeholder="/admin/&#10;/private/"></textarea>
+  <label for="allow">Allow（每行一条路径）</label><textarea class="field small" id="allow" placeholder="/admin/public/"></textarea>
+  <label for="sitemap">Sitemap 完整地址（可选）</label><input class="input" id="sitemap" type="url" placeholder="https://example.com/sitemap.xml">
+  <label class="check"><input id="crawl-delay" type="checkbox"> 添加 Crawl-delay（部分爬虫支持）</label>
+  <div id="delay-wrap" hidden><label for="delay">延迟秒数</label><input class="input" id="delay" type="number" min="1" max="60" value="10"></div>
+  <label for="robots-output">生成结果</label><textarea class="field output" id="robots-output" readonly></textarea>
+  <div class="actions"><button class="btn" id="copy" type="button">复制内容</button><button class="btn secondary" id="download" type="button">下载 robots.txt</button></div>
+  <p class="hint">注意：robots.txt 是爬虫抓取规则，不是访问权限控制。禁止抓取不代表内容不会被发现或访问，请勿用它保护敏感页面。</p>
+  <div class="message" id="message" role="status"></div>
+</section>
+</BaseLayout>
+<style>
+.input{display:block;width:100%;min-height:44px;border:1px solid #dce6dc;border-radius:12px;background:#fbfdfb;color:#203127;padding:11px 13px;outline:none}.input:focus{border-color:#83b493;box-shadow:0 0 0 3px #4d9b6820}.small{min-height:100px!important}.output{min-height:180px!important}.check{display:flex!important;align-items:center;gap:8px;margin:12px 0!important}.check input{accent-color:#286b4b}.hint{font-size:12px;line-height:1.8;color:#87938a}.message{font-size:12px;color:#398052}
+</style>
+<script>
+const preset=document.querySelector("#preset"),agent=document.querySelector("#agent"),disallow=document.querySelector("#disallow"),allow=document.querySelector("#allow"),sitemap=document.querySelector("#sitemap"),crawl=document.querySelector("#crawl-delay"),delay=document.querySelector("#delay"),delayWrap=document.querySelector("#delay-wrap"),output=document.querySelector("#robots-output"),message=document.querySelector("#message");
+function lines(value){return value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean)}
+function generate(){const a=agent.value.trim()||"*";const d=lines(disallow.value),al=lines(allow.value);let text=`User-agent: ${a}\n`;if(!d.length&&!al.length)text+="Disallow:\n";al.forEach(v=>text+=`Allow: ${v}\n`);d.forEach(v=>text+=`Disallow: ${v}\n`);if(crawl.checked)text+=`Crawl-delay: ${Math.max(1,Math.min(60,Number(delay.value)||10))}\n`;if(sitemap.value.trim()){try{const u=new URL(sitemap.value.trim());if(!["http:","https:"].includes(u.protocol))throw Error();text+=`\nSitemap: ${u.href}\n`}catch{text+="\n# Sitemap 地址无效，请填写完整的 http 或 https URL\n"}}output.value=text.trimEnd()+"\n"}
+function applyPreset(){if(preset.value==="all"){agent.value="*";disallow.value="";allow.value=""}if(preset.value==="block"){agent.value="*";disallow.value="/";allow.value=""}if(preset.value==="common"){agent.value="*";disallow.value="/admin/\n/private/\n/api/";allow.value="/admin/public/"}generate()}
+[preset,agent,disallow,allow,sitemap,delay,crawl].forEach(el=>el.addEventListener("input",()=>{if(el===crawl)delayWrap.hidden=!crawl.checked;generate()}));preset.addEventListener("change",applyPreset);
+document.querySelector("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(output.value);message.textContent="已复制 robots.txt 内容"}catch{output.select();message.textContent="请手动复制内容"}});
+document.querySelector("#download").addEventListener("click",()=>{const blob=new Blob([output.value],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="robots.txt";a.click();URL.revokeObjectURL(url);message.textContent="已生成下载文件"});
+generate();
+</script>
