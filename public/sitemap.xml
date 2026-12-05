@@ -7,6 +7,8 @@
   <url><loc>https://clovertools.ivy1314.top/tools/clock/</loc></url>
   <url><loc>https://clovertools.ivy1314.top/tools/color-converter/</loc></url>
   <url><loc>https://clovertools.ivy1314.top/tools/cron-generator/</loc></url>
+  <url><loc>https://clovertools.ivy1314.top/tools/css-gradient/</loc></url>
+  <url><loc>https://clovertools.ivy1314.top/tools/css-shadow/</loc></url>
   <url><loc>https://clovertools.ivy1314.top/tools/date-calculator/</loc></url>
   <url><loc>https://clovertools.ivy1314.top/tools/decision/</loc></url>
   <url><loc>https://clovertools.ivy1314.top/tools/file-hash/</loc></url>
@@ -17,6 +19,7 @@
   <url><loc>https://clovertools.ivy1314.top/tools/markdown-editor/</loc></url>
   <url><loc>https://clovertools.ivy1314.top/tools/morse/</loc></url>
   <url><loc>https://clovertools.ivy1314.top/tools/number-base/</loc></url>
+  <url><loc>https://clovertools.ivy1314.top/tools/robots-generator/</loc></url>
   <url><loc>https://clovertools.ivy1314.top/tools/password-generator/</loc></url>
   <url><loc>https://clovertools.ivy1314.top/tools/pdf-tools/</loc></url>
   <url><loc>https://clovertools.ivy1314.top/tools/pomodoro/</loc></url>
@@ -32,5 +35,6 @@
   <url><loc>https://clovertools.ivy1314.top/tools/timestamp/</loc></url>
   <url><loc>https://clovertools.ivy1314.top/tools/unit-converter/</loc></url>
   <url><loc>https://clovertools.ivy1314.top/tools/url-encoder/</loc></url>
+  <url><loc>https://clovertools.ivy1314.top/tools/xml-formatter/</loc></url>
   <url><loc>https://clovertools.ivy1314.top/tools/uuid/</loc></url>
 </urlset>
