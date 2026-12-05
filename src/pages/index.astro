@@ -2,10 +2,11 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 const groups = [
 {name:"开发与编码",en:"DEVELOPMENT",desc:"开发调试、编码转换与数据处理",tools:[
-{icon:"▦",title:"二维码生成器",desc:"生成网址和文字二维码，下载 PNG",href:"/tools/qr-code/"},{icon:"⌁",title:"正则表达式测试",desc:"测试匹配规则并查看捕获结果",href:"/tools/regex-tester/"},{icon:"◫",title:"Cron 表达式",desc:"生成和理解定时任务表达式",href:"/tools/cron-generator/"},{icon:"⌑",title:"JWT 解析器",desc:"解码 Token 并查看 Header 与 Payload",href:"/tools/jwt-decoder/"},{icon:"▤",title:"SQL 格式化",desc:"整理 SQL 缩进并支持多种方言",href:"/tools/sql-formatter/"},{icon:"{ }",title:"JSON 格式化",desc:"格式化、压缩并校验 JSON 数据",href:"/tools/json-formatter/"},{icon:"⇄",title:"Base64 编解码",desc:"文本与 Base64 之间快速转换",href:"/tools/base64/"},{icon:"↗",title:"URL 编解码",desc:"处理网址参数与特殊字符",href:"/tools/url-encoder/"},{icon:"◷",title:"时间戳转换",desc:"Unix 时间戳与日期互转",href:"/tools/timestamp/"},{icon:"✳",title:"UUID 生成",desc:"快速生成随机 UUID",href:"/tools/uuid/"},{icon:"01",title:"进制转换",desc:"二、八、十、十六进制互转",href:"/tools/number-base/"},{icon:"·−",title:"摩斯电码",desc:"英文数字与摩斯电码互转",href:"/tools/morse/"}]},
+{icon:"▦",title:"二维码生成器",desc:"生成网址和文字二维码，下载 PNG",href:"/tools/qr-code/"},{icon:"⌁",title:"正则表达式测试",desc:"测试匹配规则并查看捕获结果",href:"/tools/regex-tester/"},{icon:"◫",title:"Cron 表达式",desc:"生成和理解定时任务表达式",href:"/tools/cron-generator/"},{icon:"⌑",title:"JWT 解析器",desc:"解码 Token 并查看 Header 与 Payload",href:"/tools/jwt-decoder/"},{icon:"▤",title:"SQL 格式化",desc:"整理 SQL 缩进并支持多种方言",href:"/tools/sql-formatter/"},{icon:"{ }",title:"JSON 格式化",desc:"格式化、压缩并校验 JSON 数据",href:"/tools/json-formatter/"},{icon:"⇄",title:"Base64 编解码",desc:"文本与 Base64 之间快速转换",href:"/tools/base64/"},{icon:"↗",title:"URL 编解码",desc:"处理网址参数与特殊字符",href:"/tools/url-encoder/"},{icon:"◷",title:"时间戳转换",desc:"Unix 时间戳与日期互转",href:"/tools/timestamp/"},{icon:"✳",title:"UUID 生成",desc:"快速生成随机 UUID",href:"/tools/uuid/"},{icon:"01",title:"进制转换",desc:"二、八、十、十六进制互转",href:"/tools/number-base/"},{icon:"·−",title:"摩斯电码",desc:"英文数字与摩斯电码互转",href:"/tools/morse/"},{icon:"⌘",title:"XML 格式化与校验",desc:"格式化、压缩并检查 XML 语法",href:"/tools/xml-formatter/"},{icon:"♧",title:"robots.txt 生成器",desc:"配置爬虫抓取规则并生成文件",href:"/tools/robots-generator/"}]},
 {name:"文本与效率",en:"TEXT & PRODUCTIVITY",desc:"日常文本整理与效率提升",tools:[
 {icon:"⇆",title:"文本差异对比",desc:"逐行比较两段文本的增删变化",href:"/tools/text-diff/"},{icon:"✎",title:"Markdown 编辑器",desc:"实时预览并导出 Markdown",href:"/tools/markdown-editor/"},{icon:"≡",title:"文本处理",desc:"去重、排序、去空行与统计字数",href:"/tools/text-tools/"},{icon:"Aa",title:"大小写转换",desc:"英文大小写与空格格式整理",href:"/tools/text-case/"}]},
 {name:"图片处理",en:"IMAGE TOOLS",desc:"在浏览器本地处理图片",tools:[{icon:"▧",title:"图片压缩",desc:"本地压缩图片并转换为 WebP",href:"/tools/image-compressor/"},{icon:"✂",title:"图片裁剪与调整",desc:"本地裁剪图片并调整输出尺寸",href:"/tools/image-crop/"}]},
+{name:"设计与样式",en:"DESIGN TOOLS",desc:"可视化生成常用 CSS 样式",tools:[{icon:"◈",title:"CSS 渐变生成器",desc:"调整颜色和角度，生成渐变 CSS",href:"/tools/css-gradient/"},{icon:"▱",title:"CSS 阴影生成器",desc:"调整阴影参数并实时预览 box-shadow",href:"/tools/css-shadow/"}]},
 {name:"日期与时间",en:"DATE & TIME",desc:"日期计算、时钟与专注计时",tools:[
 {icon:"◷",title:"日期计算器",desc:"计算日期间隔或推算未来日期",href:"/tools/date-calculator/"},{icon:"◴",title:"全屏时钟",desc:"简洁大字时钟与全屏显示",href:"/tools/clock/"},{icon:"◉",title:"倒计时器",desc:"设置倒计时，支持暂停和重置",href:"/tools/timer/"},{icon:"🍅",title:"番茄工作法",desc:"专注与休息时间管理",href:"/tools/pomodoro/"}]},
 {name:"计算与转换",en:"CALCULATORS",desc:"常用数值计算和单位换算",tools:[
@@ -42,7 +43,7 @@ const total=groups.reduce((sum,g)=>sum+g.tools.length,0);
   <div class="tool-search"><span>⌕</span><input id="tool-search" type="search" placeholder="搜索工具名称或功能，例如：二维码、JSON、图片…" aria-label="搜索工具"/><button id="clear-search" type="button">清除</button></div>
   <div class="category-list" id="category-list">
     {groups.map((group,index)=><details class="category" id={"category-" + group.en.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")} open={index===0}>
-      <summary><span class="category-symbol">{["⌘","Aa","▧","◷","∑","✧","♢","▤"][index]}</span><span class="category-name"><span class="category-title">{group.name}</span><span class="category-desc">{group.desc}</span></span><span class="category-meta"><span>{group.tools.length} 个工具</span><span class="chevron">⌄</span></span></summary>
+      <summary><span class="category-symbol">{["⌘","Aa","▧","◷","∑","✧","♢","▤","✦"][index]}</span><span class="category-name"><span class="category-title">{group.name}</span><span class="category-desc">{group.desc}</span></span><span class="category-meta"><span>{group.tools.length} 个工具</span><span class="chevron">⌄</span></span></summary>
       <div class="tool-grid">{group.tools.map(t=><a class="tool-card" href={t.href}><div class="emoji">{t.icon}</div><h3>{t.title}<span>↗</span></h3><p>{t.desc}</p></a>)}</div>
     </details>)}
   </div>
@@ -51,11 +52,11 @@ const total=groups.reduce((sum,g)=>sum+g.tools.length,0);
 <section class="seo-content" aria-labelledby="seo-heading">
   <div class="eyebrow">ABOUT CLOVER TOOLS</div>
   <h2 id="seo-heading">免费在线工具箱，覆盖工作与日常需求</h2>
-  <p>Clover Tools 是一个简洁实用的免费在线工具集合，提供开发人员、内容创作者和日常用户常用的浏览器工具。无需安装软件或注册账号，打开页面即可使用。工具持续整理与更新，帮助你更快完成格式转换、数据检查、文件处理和日常计算。</p>
+  <p>Clover Tools 是一个简洁实用的免费在线工具集合，提供开发人员、站长、设计者和日常用户常用的浏览器工具，新增 XML 校验、robots.txt 生成和 CSS 样式可视化工具。无需安装软件或注册账号，打开页面即可使用。工具持续整理与更新，帮助你更快完成格式转换、数据检查、文件处理和日常计算。</p>
   <div class="seo-columns">
     <div><h3>开发与编码工具</h3><p>提供 JSON 格式化、Base64 编解码、URL 编解码、JWT 解析、SQL 格式化、正则表达式测试、Cron 表达式生成、二维码生成和 UUID 生成等工具，适合开发调试与日常数据处理。</p></div>
-    <div><h3>文本、图片与文档处理</h3><p>使用文本差异对比、Markdown 编辑器、文本整理、图片压缩、图片裁剪以及 PDF 合并与页面提取工具，减少在多个软件之间切换的时间。</p></div>
-    <div><h3>计算、安全与效率</h3><p>还提供时间戳转换、日期计算、单位换算、BMI 计算、颜色格式转换、随机数、密码生成和文件哈希计算等常用功能。</p></div>
+    <div><h3>文本、图片与文档处理</h3><p>使用文本差异对比、Markdown 编辑器、文本整理、图片压缩、图片裁剪、CSS 渐变与阴影生成以及 PDF 合并与页面提取工具，减少在多个软件之间切换的时间。</p></div>
+    <div><h3>站长与开发辅助</h3><p>通过 XML 格式化与校验、robots.txt 生成器等工具整理站点文件和爬虫规则；也提供 JSON、SQL、正则表达式等开发调试工具。</p></div>
   </div>
   <h2>常见问题</h2>
   <details><summary>Clover Tools 的在线工具免费吗？</summary><p>目前网站提供的工具可直接免费使用，无需注册账号。个别浏览器功能可能受设备或浏览器版本限制。</p></details>
